@@ -1,0 +1,312 @@
+{% load static %}
+<div class="py-2 gray">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-xl-7 col-lg-6 col-md-6 col-sm-12 hide-ipad">
+                <div class="top_second"><p class="medium text-muted m-0 p-0"><i class="ti-truck me-1"></i>Get Free delivery from $2000 <a href="#" class="medium text-dark text-underline">Shop Now</a></p></div>
+            </div>
+            
+            <!-- Right Menu -->
+            <div class="col-xl-5 col-lg-6 col-md-12 col-sm-12">
+
+                <div class="currency-selector dropdown js-dropdown float-right">
+                    <a href="javascript:void(0);" data-bs-toggle="dropdown" class="popup-title"  title="Currency" aria-label="Currency dropdown">
+                        <span class="hidden-xl-down medium text-muted">Currency:</span>
+                        <span class="iso_code medium text-muted">$USD</span>
+                        <i class="fa fa-angle-down medium text-muted"></i>
+                    </a>
+                    <ul class="popup-content dropdown-menu">  
+                        <li><a title="Euro" href="#" class="dropdown-item medium text-muted">EUR €</a></li>
+                        <li class="current"><a title="US Dollar" href="#" class="dropdown-item medium text-muted">USD $</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Choose Language -->
+            
+                <div class="language-selector-wrapper dropdown js-dropdown float-right me-3">
+                    <a class="popup-title" href="javascript:void(0)" data-bs-toggle="dropdown" title="Language" aria-label="Language dropdown">
+                        <span class="hidden-xl-down medium text-muted">Language:</span>
+                        <span class="iso_code medium text-muted">English</span>
+                        <i class="fa fa-angle-down medium text-muted"></i>
+                    </a>
+                    <ul class="dropdown-menu popup-content link">
+                        <li class="current"><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/1.jpg' %}" alt="en" width="16" height="11" /><span>English</span></a></li>
+                        <li><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/2.jpg' %}" alt="fr" width="16" height="11" /><span>Français</span></a></li>
+                        <li><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/3.jpg' %}" alt="de" width="16" height="11" /><span>Deutsch</span></a></li>
+                        <li><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/4.jpg' %}" alt="it" width="16" height="11" /><span>Italiano</span></a></li>
+                        <li><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/5.jpg' %}" alt="es" width="16" height="11" /><span>Español</span></a></li>
+                        <li ><a href="javascript:void(0);" class="dropdown-item medium text-muted"><img src="{% static 'app/img/6.jpg' %}" alt="ar" width="16" height="11" /><span>اللغة العربية</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="currency-selector dropdown js-dropdown float-right me-3">
+                    <a href="javascript:void(0);" class="text-muted medium"><i class="lni lni-user me-1"></i>Sign In / Register</a>
+                </div>
+                
+                <div class="order-selector dropdown js-dropdown float-right me-3">
+                    <a href="javascript:void(0);" class="text-muted medium"><i class="lni lni-map-marker me-1"></i>Order Tracking</a>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+<div class="headd-sty">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12">
+                <div class="headd-sty-wrap d-flex align-items-center justify-content-between py-3">
+                    <div class="headd-sty-left d-flex align-items-center">
+                        <div class="headd-sty-01">
+                            <a class="nav-brand py-0" href="{% url 'shop' %}">
+                                <img src="{% static 'app/img/logo.png' %}" class="logo" alt="" />
+                            </a>
+                        </div>
+                        <div class="headd-sty-02 ms-3">
+                            <form class="bg-white rounded-md border-bold">
+                                <div class="input-group">
+                                    <div class="input-group-prepend border-end z-1 hd-small">
+                                        <div class="form-group mb-0 position-relative">
+                                            <select class="custom-select b-0">
+                                                <option value="1">Choose Categories</option>
+                                                <option value="2">Information Technology</option>
+                                                <option value="3">Cloud Computing</option>
+                                                <option value="4">Engineering Services</option>
+                                                <option value="5">Healthcare/Pharma</option>
+                                                <option value="6">Telecom/ Internet</option>
+                                                <option value="7">Finance/Insurance</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control custom-height b-0" placeholder="Search for products..." />
+                                    <div class="input-group-append">
+                                        <div class="input-group-text border-0 p-0"><button class="btn bg-white text-danger custom-height rounded px-3" type="button"><i class="fas fa-search"></i></button></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="headd-sty-last">
+                        <ul class="nav-menu nav-menu-social align-to-right align-items-center d-flex">
+                            <li>
+                                <div class="call d-flex align-items-center text-left">
+                                    <i class="lni lni-phone fs-xl"></i>
+                                    <span class="text-muted small ms-3">Call Us Now:<strong class="d-block text-dark fs-md">0(800) 123-456</strong></span>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openWishlist()">
+                                    <i class="far fa-heart fs-lg"></i>
+                                    <span class="wishlist-count dn-counter bg-success">
+                                        {{ request.session.wishlist|length }}
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openCart()">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <i class="fas fa-shopping-basket fs-lg"></i>
+                                        <span class="cart-count dn-counter theme-bg">
+                                            {{ request.session.cart|length }}
+                                        </span>
+                                        <div class="text-left ms-1">
+                                            <div class="text-muted small lh-1">Total</div>
+                                            <div class="primary-text cart-subtotal"><span class="fs-md ft-medium"><span class="prc-currency">$</span>0.00</span></div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>	
+                    </div>
+                    <div class="mobile_nav">
+                        <ul class="d-flex">
+                            <li>
+                                <a href="javascript:void(0);" onclick="openSearch()">
+                                    <i class="lni lni-search-alt"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#login">
+                                    <i class="lni lni-user"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openWishlist()">
+                                    <i class="lni lni-heart"></i>
+                                    <span class="wishlist-count dn-counter">
+                                        {{ request.session.wishlist|length }}
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openCart()">
+                                    <i class="lni lni-shopping-basket"></i>
+                                    <span class="cart-count dn-counter">
+                                        {{ request.session.cart|length }}
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Start Navigation -->
+<div class="header header-dark head-style-2">
+    <div class="container">
+        <nav id="navigation" class="navigation navigation-landscape">
+            <div class="nav-header">
+                <div class="nav-toggle" style="position:fixed; top: 35px; left: 10px;"></div>
+                <div class="nav-menus-wrapper">
+                    <ul class="nav-menu">
+                    
+                        <li class="relative parent-parent-menu-item">
+                            <a href="javascript:void(0);" class="home-link ps-0">Home</a>
+                            <ul class="nav-dropdown nav-submenu">
+                                <li><a href="{% url 'shop' %}" class="sub-menu-item">Home 1</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 2</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 3</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 4</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 5</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 6</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 7</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 8</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 9</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 10</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 11</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 12</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 13</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 14</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 15</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 16</a></li>
+                                <li><a href="#" class="sub-menu-item">Home 17</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="relative parent-parent-menu-item">
+                            <a href="javascript:void(0);" class="home-link">Shop</a>
+                            <ul class="nav-dropdown nav-submenu">
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Account Dashboard</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">My Order</a></li>
+                                        <li><a href="#" class="sub-menu-item">Wishlist</a></li>
+                                        <li><a href="#" class="sub-menu-item">Profile Info</a></li>
+                                        <li><a href="#" class="sub-menu-item">Addresses</a></li>
+                                        <li><a href="#" class="sub-menu-item">Payment Method</a></li>
+                                    </ul>
+                                </li>
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Shop</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">Shop Style 01</a></li>
+                                        <li><a href="#" class="sub-menu-item">Shop Style 02</a></li>
+                                        <li><a href="#" class="sub-menu-item">Shop Style 03</a></li>
+                                        <li><a href="#" class="sub-menu-item">Shop Style 04</a></li>
+                                        <li><a href="#" class="sub-menu-item">Shop Style 05</a></li>
+                                        <li><a href="#" class="sub-menu-item">Shop List Style</a></li>
+                                    </ul>
+                                </li>
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Shop Detail</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">Product Detail v01</a></li>
+                                        <li><a href="#" class="sub-menu-item">Product Detail v02</a></li>
+                                        <li><a href="#" class="sub-menu-item">Product Detail v03</a></li>
+                                        <li><a href="#" class="sub-menu-item">Product Detail v04</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#" class="sub-menu-item">Shopping Cart</a></li>
+                                <li><a href="#" class="sub-menu-item">Checkout</a></li>
+                                <li><a href="#" class="sub-menu-item">Order Complete</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="relative parent-parent-menu-item">
+                            <a href="javascript:void(0);" class="home-link">Blog</a>
+                            <ul class="nav-dropdown nav-submenu">
+                                <li><a href="#" class="sub-menu-item">Blog</a></li>
+                                <li><a href="#" class="sub-menu-item">Blog Detail</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="relative parent-parent-menu-item">
+                            <a href="javascript:void(0);" class="home-link">Pages</a>
+                            <ul class="nav-dropdown nav-submenu">
+                                <li><a href="#" class="sub-menu-item">About Us</a></li>
+                                <li><a href="#" class="sub-menu-item">Contact</a></li>
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Email Template</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">Confirmation</a></li>
+                                        <li><a href="#" class="sub-menu-item">Cart</a></li>
+                                        <li><a href="#" class="sub-menu-item">Offers</a></li>
+                                        <li><a href="#" class="sub-menu-item">Order Success</a></li>
+                                        <li><a href="#" class="sub-menu-item">Gift Voucher</a></li>
+                                        <li><a href="#" class="sub-menu-item">Reset Password</a></li>
+                                        <li><a href="#" class="sub-menu-item">Item Review</a></li>
+                                    </ul>
+                                </li>
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Special</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">Comingsoon</a></li>
+                                        <li><a href="#" class="sub-menu-item">Maintenance</a></li>
+                                        <li><a href="#" class="sub-menu-item">404 Page</a></li>
+                                    </ul>
+                                </li>
+                                <li class="relative parent-menu-item"><a href="javascript:void(0);">Auth</a>
+                                    <ul class="nav-dropdown nav-submenu">
+                                        <li><a href="#" class="sub-menu-item">Login</a></li>
+                                        <li><a href="#" class="sub-menu-item">Signup</a></li>
+                                        <li><a href="#" class="sub-menu-item">Password Reset</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#" class="sub-menu-item">Privacy Policy</a></li>
+                                <li><a href="#" class="sub-menu-item">FAQs</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li><a href="#" class="sub-menu-item">Docs</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+<!-- End Navigation -->
+<div class="clearfix"></div>
+
+<script>
+    const currentPath = window.location.pathname.replace(/\/$/, '');
+
+    const subMenuItems = document.querySelectorAll('.sub-menu-item');
+    subMenuItems.forEach((item) => {
+        const itemPath = new URL(item.href).pathname.replace(/\/$/, '');
+
+        if (itemPath === currentPath) {
+            item.classList.add('active');
+
+            // Highlight all parent menus recursively
+            let parentMenu = item.closest('.parent-menu-item');
+            while (parentMenu && !parentMenu.classList.contains('processed')) {
+                const parentLink = parentMenu.querySelector('a');
+                if (parentLink) {
+                    parentLink.classList.add('active');
+                }
+                parentMenu.classList.add('processed');
+                parentMenu = parentMenu.closest('.parent-parent-menu-item');
+            }
+
+            // Highlight the top-level parent menu
+            const topLevelMenu = item.closest('.parent-parent-menu-item');
+            if (topLevelMenu) {
+                const topLevelLink = topLevelMenu.querySelector('.home-link');
+                if (topLevelLink) {
+                    topLevelLink.classList.add('active');
+                }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,68 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">My Orders</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row align-items-start">
+
+      {% include 'accounts/partials/sidebar.html' with active='orders' %}
+
+      <div class="col-12 col-md-12 col-lg-8 col-xl-9">
+        <h4 class="ft-bold mb-4">My Orders</h4>
+
+        {% if orders %}
+        {% for order in orders %}
+        <div class="border rounded mb-3 overflow-hidden">
+          <div class="d-flex align-items-center justify-content-between px-3 py-2 gray">
+            <div>
+              <span class="text-muted small">Order #{{ order.id }}</span>
+              <span class="ms-3 small text-muted">{{ order.created_at|date:"M d, Y" }}</span>
+            </div>
+            <span class="badge {% if order.status == 'shipped' %}bg-success{% elif order.status == 'paid' or order.status == 'confirmed' %}bg-primary{% elif order.status == 'failed' %}bg-danger{% else %}bg-secondary{% endif %}">
+              {{ order.get_status_display }}
+            </span>
+          </div>
+          <div class="px-3 py-3 d-flex align-items-center">
+            {% if order.product and order.product.thumbnail_url %}
+            <img src="{{ order.product.thumbnail_url }}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;" class="me-3" alt="">
+            {% endif %}
+            <div class="flex-grow-1">
+              <div class="ft-medium">{{ order.product.name|default:"Product" }}</div>
+              <div class="text-muted small">Qty: {{ order.quantity }} &nbsp;·&nbsp; ${{ order.amount_usd }}</div>
+              {% if order.printful_order_id %}
+              <div class="text-muted small">Printful #{{ order.printful_order_id }}</div>
+              {% endif %}
+            </div>
+            <div class="text-end">
+              <span class="small text-muted text-capitalize">{{ order.get_payment_method_display }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="text-center py-5 text-muted">
+          <p>No orders yet. <a href="{% url 'shop' %}">Start shopping</a></p>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

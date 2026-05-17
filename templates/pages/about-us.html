@@ -1,0 +1,72 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row align-items-center justify-content-between">
+
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+        <div class="abt_caption">
+          <h2 class="ft-medium mb-4">Grown from the Ground Up</h2>
+          <p class="mb-4">
+            Seedling Society is a small brand rooted in the idea that good things start small. We make apparel and goods for people who like their style the same way they like their gardens — intentional, a little wild, and made to last.
+          </p>
+          <p class="mb-4">
+            Every item is printed on demand, which means no overstock, no waste, and no compromises on quality. We partner with Printful to produce and ship directly to you from facilities around the world.
+          </p>
+          <div class="form-group mt-4">
+            <a href="{% url 'shop' %}" class="btn btn-dark me-2">Shop Now</a>
+            <a href="{% url 'page-contact' %}" class="btn btn-outline-secondary">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-5 col-lg-5 col-md-6 col-sm-12 mt-4 mt-md-0">
+        <img src="{% static 'app/img/about-1.png' %}" class="img-fluid rounded" alt="About Seedling Society">
+      </div>
+
+    </div>
+
+    <div class="row mt-5 pt-3">
+      <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-4">
+        <div class="border rounded p-4 text-center h-100">
+          <i class="lni lni-leaf fs-xl theme-cl mb-3 d-block"></i>
+          <h5 class="ft-bold mb-2">Made on Demand</h5>
+          <p class="text-muted">Nothing is printed until you order it. Less waste, fresher product every time.</p>
+        </div>
+      </div>
+      <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-4">
+        <div class="border rounded p-4 text-center h-100">
+          <i class="lni lni-delivery fs-xl theme-cl mb-3 d-block"></i>
+          <h5 class="ft-bold mb-2">Ships Worldwide</h5>
+          <p class="text-muted">Fulfilled from the facility nearest you — US, EU, and beyond.</p>
+        </div>
+      </div>
+      <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-4">
+        <div class="border rounded p-4 text-center h-100">
+          <i class="lni lni-shield fs-xl theme-cl mb-3 d-block"></i>
+          <h5 class="ft-bold mb-2">Quality Guaranteed</h5>
+          <p class="text-muted">Damaged or defective? We replace it, no questions asked.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

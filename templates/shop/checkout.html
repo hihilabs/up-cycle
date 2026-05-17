@@ -1,0 +1,199 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'product-detail' product.printful_id %}">{{ product.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <h3 class="ft-bold mb-0">Checkout</h3>
+          </div>
+          <div class="col-md-4 text-md-end">
+            {% if product.price_usdt %}
+            <span class="fs-5 fw-bold theme-cl">${{ product.price_usdt }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="alert alert-danger">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          {% if variants %}
+          <div class="mb-3">
+            <label class="form-label fw-bold">Size / Color</label>
+            <select class="form-control" name="variant_id" required>
+              {% for v in variants %}
+              <option value="{{ v.sync_variant_id }}"
+                {% if preselect and preselect == v.sync_variant_id|stringformat:"s" %}selected{% endif %}>
+                {{ v.name }}{% if v.price %} — ${{ v.price }}{% endif %}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Quantity</label>
+            <input type="number" class="form-control w-25" name="quantity" value="1" min="1" max="10">
+          </div>
+
+          <hr class="my-4"><h5 class="mb-3 ft-bold">Shipping Details</h5>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" name="name" required
+                     placeholder="Jane Smith">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" name="email" required
+                     placeholder="jane@example.com">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Street Address</label>
+              <input type="text" class="form-control" name="address" required
+                     placeholder="123 Main St">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" name="city" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">State</label>
+              <input type="text" class="form-control" name="state" required
+                     placeholder="OR">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">ZIP</label>
+              <input type="text" class="form-control" name="zip" required
+                     placeholder="97201">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Country</label>
+              <select class="form-control" name="country">
+                <option value="US" selected>United States</option>
+                <option value="CA">Canada</option>
+                <option value="GB">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="NL">Netherlands</option>
+                <option value="NZ">New Zealand</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="my-4"><h5 class="mb-3 ft-bold">Payment Method</h5>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="d-block border rounded p-3 cursor-pointer pay-option" for="pay-card">
+                <input class="form-check-input me-2" type="radio" name="payment_method"
+                       value="card" id="pay-card" checked>
+                <span class="fw-bold">Card</span><br>
+                <small class="text-muted ms-4">Visa, Mastercard, Amex via Helcim</small>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="d-block border rounded p-3 cursor-pointer pay-option" for="pay-crypto">
+                <input class="form-check-input me-2" type="radio" name="payment_method"
+                       value="crypto" id="pay-crypto">
+                <span class="fw-bold">Crypto</span><br>
+                <small class="text-muted ms-4">SOL · USDC · ETH · BTC</small>
+              </label>
+            </div>
+          </div>
+
+          <div id="crypto-options" class="mb-4 d-none">
+            <label class="form-label fw-bold">Select Cryptocurrency</label>
+            <div class="row g-2">
+              <div class="col-6 col-md-3">
+                <label class="d-block border rounded p-2 text-center cursor-pointer crypto-opt" for="cur-sol">
+                  <input type="radio" name="crypto_currency" value="sol" id="cur-sol" checked class="d-none">
+                  <div class="fw-bold">SOL</div>
+                  <small class="text-muted">Solana</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="d-block border rounded p-2 text-center cursor-pointer crypto-opt" for="cur-usdc">
+                  <input type="radio" name="crypto_currency" value="usdc" id="cur-usdc" class="d-none">
+                  <div class="fw-bold">USDC</div>
+                  <small class="text-muted">USD Coin</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="d-block border rounded p-2 text-center cursor-pointer crypto-opt" for="cur-eth">
+                  <input type="radio" name="crypto_currency" value="eth" id="cur-eth" class="d-none">
+                  <div class="fw-bold">ETH</div>
+                  <small class="text-muted">Ethereum</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="d-block border rounded p-2 text-center cursor-pointer crypto-opt" for="cur-btc">
+                  <input type="radio" name="crypto_currency" value="btc" id="cur-btc" class="d-none">
+                  <div class="fw-bold">BTC</div>
+                  <small class="text-muted">Bitcoin</small>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-lg w-100">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cursor-pointer { cursor: pointer; }
+.pay-option:has(input:checked),
+.crypto-opt:has(input:checked) { border-color: #333 !important; background: #f8f8f8; }
+</style>
+
+<script>
+const payRadios = document.querySelectorAll('input[name="payment_method"]');
+const cryptoBox = document.getElementById('crypto-options');
+
+function updateCryptoVisibility() {
+  const isCrypto = document.querySelector('input[name="payment_method"]:checked')?.value === 'crypto';
+  cryptoBox.classList.toggle('d-none', !isCrypto);
+}
+
+payRadios.forEach(r => r.addEventListener('change', updateCryptoVisibility));
+
+// Highlight crypto option cards
+document.querySelectorAll('.crypto-opt input').forEach(r => {
+  r.addEventListener('change', () => {
+    document.querySelectorAll('.crypto-opt').forEach(el => el.style.borderColor = '');
+    r.closest('.crypto-opt').style.borderColor = '#333';
+  });
+});
+</script>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static %}
+{% extends "Base/no-header.html" %}
+
+{% block hero_content %}
+
+<div class="image-cover" style="background:url({% static 'app/img/banner-c.jpg' %})no-repeat; height:100vh" data-overlay="6">
+
+	<div id="preloader">
+		<div class="preloader"><span></span><span></span></div>
+	</div>
+
+	<div>
+		<div class="position-absolute end-0 top-0 me-3 mt-3 z-2"><a href="{% url 'shop' %}" class="square--50 circle bg-light-danger text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Back to Home"><i class="fa fa-home"></i></a></div>			
+		
+		<div class="container position-relative z-2">
+			<div class="row align-items-center justify-content-center">
+				<div class="col-xl-7 col-lg-9 col-md-11 col-12">
+				
+					<div class="logo-brand text-center mb-4"><img src="{% static 'app/img/logo-light.png' %}" class="img-fluid" alt=""></div>
+					<div class="capsheadings text-center mb-5">
+						<h1 class="text-light display-4 fw-bold">Your Favorite Shop Will Be Back Soon....</h1>
+						<p class="text-light fs-5 opacity-75">Subscribe using the form below nd we will alert you as soon as we launch.</p>
+					</div>
+					
+					<div class="suscribeForms">
+						<form class="d-block mb-3">
+							<div class="row align-items-center justify-content-between p-2 gx-0 bg-light">
+
+								<div class="col">
+									<div class="form-group m-0">
+										<input type="text" class="form-control fs-6 fw-bold bg-transparent border-0" placeholder="youremail@address.com">
+									</div>
+								</div>
+								<div class="col-auto">
+									<div class="form-group m-0">
+										<button type="button" class="btn btn-lg btn-dark fw-medium">Subscribe</button>
+									</div>
+								</div>
+
+							</div>
+						</form>
+					</div>
+					
+					<div class="d-flex align-items-center justify-content-center text-center"><p class="text-light text-lg opacity-75">Your privacy matters to us – expect only quality content, and your email stays confidential.</p></div>
+					
+				</div>
+			</div>
+		</div>
+		
+	</div>
+	
+</div>
+
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-9 col-lg-10">
+
+        <div class="sec_title text-center mb-5">
+          <h2 class="off_title">Help</h2>
+          <h3 class="ft-bold pt-3">Frequently Asked Questions</h3>
+        </div>
+
+        <!-- Orders -->
+        <div class="d-block border rounded py-3 px-3 mb-4">
+          <h5 class="ft-bold mb-3">Orders</h5>
+          <div class="accordion" id="faq-orders">
+            <div class="card border-0 border-bottom">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium" data-bs-toggle="collapse" data-bs-target="#o1">
+                  When will my order ship?
+                </button>
+              </div>
+              <div id="o1" class="collapse show">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Production takes 2–7 business days, then shipping adds 3–20 business days depending on your location. You'll receive a tracking number by email once your order ships.
+                </div>
+              </div>
+            </div>
+            <div class="card border-0 border-bottom">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium collapsed" data-bs-toggle="collapse" data-bs-target="#o2">
+                  Can I cancel or change my order?
+                </button>
+              </div>
+              <div id="o2" class="collapse">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Orders enter production quickly. Contact us immediately at <a href="mailto:hello@seedlingsociety.com">hello@seedlingsociety.com</a> — we'll do our best but cannot guarantee changes after production has started.
+                </div>
+              </div>
+            </div>
+            <div class="card border-0">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium collapsed" data-bs-toggle="collapse" data-bs-target="#o3">
+                  Where is my order made?
+                </button>
+              </div>
+              <div id="o3" class="collapse">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Products are printed and fulfilled by Printful from facilities in the US and Europe. Your order is routed to the facility closest to you to minimize shipping time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="d-block border rounded py-3 px-3 mb-4">
+          <h5 class="ft-bold mb-3">Shipping</h5>
+          <div class="accordion" id="faq-shipping">
+            <div class="card border-0 border-bottom">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium" data-bs-toggle="collapse" data-bs-target="#s1">
+                  Do you ship internationally?
+                </button>
+              </div>
+              <div id="s1" class="collapse show">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Yes! We ship worldwide. International orders may be subject to customs duties or import taxes, which are the buyer's responsibility.
+                </div>
+              </div>
+            </div>
+            <div class="card border-0">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium collapsed" data-bs-toggle="collapse" data-bs-target="#s2">
+                  How do I track my order?
+                </button>
+              </div>
+              <div id="s2" class="collapse">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Once your order ships, you'll receive a tracking email. You can also view orders in your <a href="{% url 'account-dashboard' %}">account dashboard</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Returns -->
+        <div class="d-block border rounded py-3 px-3 mb-4">
+          <h5 class="ft-bold mb-3">Returns &amp; Refunds</h5>
+          <div class="accordion" id="faq-returns">
+            <div class="card border-0 border-bottom">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium" data-bs-toggle="collapse" data-bs-target="#r1">
+                  Can I return my item?
+                </button>
+              </div>
+              <div id="r1" class="collapse show">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Because all items are made to order, we don't accept returns for sizing issues or change of mind. If your item is damaged or defective, we'll replace it free. See our <a href="{% url 'page-shipping' %}">Shipping &amp; Returns policy</a>.
+                </div>
+              </div>
+            </div>
+            <div class="card border-0">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium collapsed" data-bs-toggle="collapse" data-bs-target="#r2">
+                  My item arrived damaged — what do I do?
+                </button>
+              </div>
+              <div id="r2" class="collapse">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Email <a href="mailto:hello@seedlingsociety.com">hello@seedlingsociety.com</a> within 30 days of delivery with your order number and a photo of the damage. We'll sort it out.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments -->
+        <div class="d-block border rounded py-3 px-3 mb-4">
+          <h5 class="ft-bold mb-3">Payments</h5>
+          <div class="accordion" id="faq-pay">
+            <div class="card border-0 border-bottom">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium" data-bs-toggle="collapse" data-bs-target="#p1">
+                  What payment methods do you accept?
+                </button>
+              </div>
+              <div id="p1" class="collapse show">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Credit/debit cards (Visa, Mastercard, Amex) via Helcim, plus crypto: SOL, USDC, ETH, and BTC via NOWPayments.
+                </div>
+              </div>
+            </div>
+            <div class="card border-0">
+              <div class="card-header bg-transparent border-0">
+                <button class="btn btn-link text-dark text-start p-0 w-100 ft-medium collapsed" data-bs-toggle="collapse" data-bs-target="#p2">
+                  Is my payment info secure?
+                </button>
+              </div>
+              <div id="p2" class="collapse">
+                <div class="card-body pt-1 pb-3 text-muted">
+                  Yes. Card payments go through Helcim, a PCI-compliant processor. We never store card numbers on our servers.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center py-3">
+          <p class="mb-3">Still have questions?</p>
+          <a href="{% url 'page-contact' %}" class="btn btn-dark">Contact Us</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

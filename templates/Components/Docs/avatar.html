@@ -1,0 +1,6 @@
+{% load static %}
+{% for item in avatars %}
+    <div class="{{ item.class }}">
+        <img src="{% static 'app/img/team-1.jpg' %}" alt="..." class="img-fluid circle">
+    </div>
+{% endfor %}

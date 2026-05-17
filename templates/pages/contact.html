@@ -1,0 +1,86 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-12 col-lg-12 col-md-12">
+        <div class="sec_title text-center mb-5">
+          <h2 class="off_title">Say Hello</h2>
+          <h3 class="ft-bold pt-3">Get in Touch</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-start justify-content-between">
+
+      <div class="col-xl-4 col-lg-4 col-md-5 col-sm-12 mb-4">
+        <div class="card-wrap-body mb-4">
+          <h5 class="ft-bold mb-2 theme-cl">Email Us</h5>
+          <p class="text-muted mb-1">For orders, returns, and general questions:</p>
+          <a href="mailto:hello@seedlingsociety.com" class="ft-medium">hello@seedlingsociety.com</a>
+        </div>
+        <div class="card-wrap-body mb-4">
+          <h5 class="ft-bold mb-2 theme-cl">Response Time</h5>
+          <p class="text-muted">We typically respond within 1–2 business days.</p>
+        </div>
+        <div class="card-wrap-body">
+          <h5 class="ft-bold mb-2 theme-cl">Order Issues?</h5>
+          <p class="text-muted">Have your order number and a photo ready — it speeds things up significantly.</p>
+          <a href="{% url 'page-shipping' %}" class="small">View Shipping &amp; Returns Policy →</a>
+        </div>
+      </div>
+
+      <div class="col-xl-7 col-lg-7 col-md-7 col-sm-12">
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="alert alert-success">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post" class="border p-4 rounded">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label ft-medium">Name</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label ft-medium">Email</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label ft-medium">Subject</label>
+              <input type="text" name="subject" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label ft-medium">Message</label>
+              <textarea name="message" class="form-control" rows="5" required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-dark">Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

@@ -1,0 +1,116 @@
+{% load static %}
+<div class="py-2 bg-dark">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 hide-ipad">
+        <div class="top_first">
+          <a href="{% url 'page-shipping' %}" class="medium text-light me-4">Free shipping on orders $75+</a>
+          <a href="{% url 'page-faq' %}" class="medium text-light">FAQ</a>
+        </div>
+      </div>
+
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+        <div class="d-flex justify-content-end align-items-center gap-3">
+          {% if user.is_authenticated %}
+          <div class="dropdown js-dropdown">
+            <a href="javascript:void(0);" data-bs-toggle="dropdown" class="text-light medium">
+              <i class="lni lni-user me-1"></i>{{ user.get_full_name|default:user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'account-dashboard' %}"><i class="lni lni-shopping-basket me-2"></i>My Orders</a></li>
+              <li><a class="dropdown-item" href="{% url 'account-profile' %}"><i class="lni lni-user me-2"></i>Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'account-logout' %}"><i class="lni lni-power-switch me-2"></i>Log Out</a></li>
+            </ul>
+          </div>
+          {% else %}
+          <a href="{% url 'account-login' %}" class="text-light medium">Sign In</a>
+          <a href="{% url 'account-register' %}" class="text-light medium">Register</a>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Start Navigation -->
+<div class="header header-light dark-text">
+  <div class="container">
+    <nav id="navigation" class="navigation navigation-landscape">
+      <div class="nav-header">
+        <a class="nav-brand" href="{% url 'shop' %}">
+          {% if site.logo %}
+          <img src="{{ site.logo.url }}" class="logo" alt="{{ site.site_name }}" />
+          {% else %}
+          <img src="{% static 'app/img/logo.png' %}" class="logo" alt="{{ site.site_name }}" />
+          {% endif %}
+        </a>
+        <div class="nav-toggle"></div>
+        <div class="mobile_nav">
+          <ul class="d-flex">
+            <li>
+              {% if user.is_authenticated %}
+              <a href="{% url 'account-dashboard' %}"><i class="lni lni-user"></i></a>
+              {% else %}
+              <a href="{% url 'account-login' %}"><i class="lni lni-user"></i></a>
+              {% endif %}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-menus-wrapper" style="transition-property: none;">
+        <ul class="nav-menu">
+
+          <li><a href="{% url 'shop' %}" class="sub-menu-item">Shop</a></li>
+
+          <li class="relative parent-parent-menu-item">
+            <a href="javascript:void(0);" class="home-link">Info</a>
+            <ul class="nav-dropdown nav-submenu">
+              <li><a href="{% url 'page-about' %}" class="sub-menu-item">About Us</a></li>
+              <li><a href="{% url 'page-shipping' %}" class="sub-menu-item">Shipping &amp; Returns</a></li>
+              <li><a href="{% url 'page-faq' %}" class="sub-menu-item">FAQ</a></li>
+              <li><a href="{% url 'page-contact' %}" class="sub-menu-item">Contact</a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+        <ul class="nav-menu nav-menu-social align-to-right">
+          {% if user.is_authenticated %}
+          <li class="relative parent-parent-menu-item">
+            <a href="javascript:void(0);" class="home-link">
+              <i class="lni lni-user me-1"></i>{{ user.get_full_name|default:user.username }}
+            </a>
+            <ul class="nav-dropdown nav-submenu">
+              <li><a href="{% url 'account-dashboard' %}" class="sub-menu-item">My Orders</a></li>
+              <li><a href="{% url 'account-profile' %}" class="sub-menu-item">Profile</a></li>
+              <li><a href="{% url 'account-logout' %}" class="sub-menu-item">Log Out</a></li>
+            </ul>
+          </li>
+          {% else %}
+          <li><a href="{% url 'account-login' %}" class="sub-menu-item"><i class="lni lni-user me-1"></i>Sign In</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- End Navigation -->
+<div class="clearfix"></div>
+
+<script>
+const currentPath = window.location.pathname.replace(/\/$/, '');
+document.querySelectorAll('.sub-menu-item').forEach((item) => {
+  try {
+    const itemPath = new URL(item.href).pathname.replace(/\/$/, '');
+    if (itemPath === currentPath) {
+      item.classList.add('active');
+      const top = item.closest('.parent-parent-menu-item');
+      if (top) top.querySelector('.home-link')?.classList.add('active');
+    }
+  } catch(e) {}
+});
+</script>

@@ -1,0 +1,26 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8 col-xl-5 text-center py-5">
+        <div class="p-4 d-inline-flex align-items-center justify-content-center circle bg-light-success text-success mx-auto mb-4">
+          <i class="lni lni-heart-filled fs-lg"></i>
+        </div>
+        <h2 class="mb-2 ft-bold">Order Confirmed!</h2>
+        <p class="ft-regular fs-md mb-4">
+          Your order <strong>#{{ order.id }}</strong> has been placed.
+          A confirmation will be sent to <strong>{{ order.email }}</strong>.
+        </p>
+        <a class="btn btn-dark" href="{% url 'shop' %}">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

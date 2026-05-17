@@ -1,0 +1,49 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Create Account</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-5 col-lg-6 col-md-8">
+        <h3 class="ft-bold mb-4 text-center">Create Account</h3>
+
+        <form method="post" class="border p-4 rounded">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="form-group mb-3">
+            <label class="mb-1 ft-medium">{{ field.label }}</label>
+            <input type="{{ field.field.widget.input_type }}"
+                   name="{{ field.html_name }}"
+                   class="form-control {% if field.errors %}is-invalid{% endif %}"
+                   {% if field.field.widget.input_type == 'text' %}autofocus{% endif %}>
+            {% for err in field.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-dark w-100 mb-3">Create Account</button>
+          <p class="text-center mb-0">
+            Already have an account? <a href="{% url 'account-login' %}">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

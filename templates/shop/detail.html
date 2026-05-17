@@ -1,0 +1,66 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Shop</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 col-md-6">
+        <div class="sp-wrap">
+          <img src="{{ product.image_url|default:product.thumbnail_url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6">
+        <div class="prd-block">
+          <h2 class="ft-bold mb-2">{{ product.name }}</h2>
+          {% if product.price_usdt %}
+          <div class="prd-price mb-3">
+            <span class="theme-cl fs-lg fw-bold">${{ product.price_usdt }}</span>
+          </div>
+          {% endif %}
+
+          {% if variants %}
+          <div class="mb-3">
+            <label class="fw-bold mb-1">Size / Color</label>
+            <select id="variant-select" class="form-control">
+              {% for v in variants %}
+              <option value="{{ v.sync_variant_id }}">{{ v.name }}{% if v.price %} — ${{ v.price }}{% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="fw-bold mb-1">Quantity</label>
+            <input type="number" id="qty-input" class="form-control w-25" value="1" min="1">
+          </div>
+
+          <a href="{% url 'shop-checkout' product.printful_id %}" class="btn btn-dark btn-lg me-2">Buy Now</a>
+          <a href="{% url 'shop' %}" class="btn btn-outline-secondary btn-lg">Back to Shop</a>
+
+          {% if product.description %}
+          <hr>
+          <div class="prd-desc mt-3">{{ product.description }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

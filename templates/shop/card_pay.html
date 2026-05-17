@@ -1,0 +1,21 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center py-5">
+        <h3 class="ft-bold mb-4">Complete Payment</h3>
+        <p class="mb-4">You will be redirected to our secure payment processor.</p>
+        <a href="{{ checkout_url }}" class="btn btn-dark btn-lg">Pay Now with Card</a>
+        <div class="mt-3"><a href="{% url 'shop' %}">Cancel and return to shop</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Shipping &amp; Returns</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-9 col-lg-10 col-md-12">
+
+        <div class="sec_title text-center mb-5">
+          <h2 class="off_title">Policy</h2>
+          <h3 class="ft-bold pt-3">Shipping &amp; Returns</h3>
+        </div>
+
+        <!-- Shipping -->
+        <div class="border rounded p-4 mb-4">
+          <h4 class="ft-bold mb-3"><i class="lni lni-delivery me-2 theme-cl"></i>Shipping</h4>
+
+          <h6 class="ft-medium mt-3 mb-2">Production Time</h6>
+          <p>All items are made on-demand and printed fresh for each order. Production typically takes <strong>2–7 business days</strong> before your order ships.</p>
+
+          <h6 class="ft-medium mt-3 mb-2">Delivery Estimates</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="gray">
+                <tr>
+                  <th>Destination</th>
+                  <th>Standard</th>
+                  <th>Express</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>United States</td><td>3–5 business days</td><td>1–3 business days</td></tr>
+                <tr><td>Canada</td><td>5–10 business days</td><td>2–5 business days</td></tr>
+                <tr><td>Europe</td><td>5–10 business days</td><td>2–5 business days</td></tr>
+                <tr><td>Australia / NZ</td><td>7–14 business days</td><td>3–7 business days</td></tr>
+                <tr><td>Rest of World</td><td>10–20 business days</td><td>5–10 business days</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-muted small">Delivery times begin once the item ships, not when the order is placed. International orders may be subject to customs delays outside our control.</p>
+
+          <h6 class="ft-medium mt-3 mb-2">Carriers</h6>
+          <p>Orders are fulfilled and shipped by <strong>Printful</strong> using USPS, FedEx, DHL, or local postal carriers depending on your location. A tracking number is emailed once your order ships.</p>
+
+          <h6 class="ft-medium mt-3 mb-2">Shipping Costs</h6>
+          <p>Shipping is calculated at checkout based on your location and the item(s) ordered.</p>
+        </div>
+
+        <!-- Returns -->
+        <div class="border rounded p-4 mb-4">
+          <h4 class="ft-bold mb-3"><i class="lni lni-reload me-2 theme-cl"></i>Returns &amp; Exchanges</h4>
+
+          <p>Because every item is <strong>made to order</strong>, we do not accept returns or exchanges for:</p>
+          <ul>
+            <li>Buyer's remorse or change of mind</li>
+            <li>Incorrect size ordered by the customer</li>
+            <li>Sizing that differs from the published size guide</li>
+          </ul>
+
+          <h6 class="ft-medium mt-3 mb-2">Damaged or Defective Items</h6>
+          <p>If your item arrives damaged, defective, or with a print error, we will replace it at no cost to you. Please contact us within <strong>30 days of delivery</strong> with:</p>
+          <ol>
+            <li>Your order number</li>
+            <li>A clear photo of the issue</li>
+            <li>A brief description of the problem</li>
+          </ol>
+          <p>Send to: <a href="mailto:hello@seedlingsociety.com">hello@seedlingsociety.com</a></p>
+
+          <h6 class="ft-medium mt-3 mb-2">Lost Packages</h6>
+          <p>If tracking shows your package as delivered but you haven't received it, please check with neighbors and your local post office first. If the issue persists, contact us and we'll investigate with the carrier.</p>
+
+          <h6 class="ft-medium mt-3 mb-2">Wrong Address</h6>
+          <p>Please double-check your shipping address before placing your order. We are not responsible for orders sent to an incorrect address provided at checkout.</p>
+        </div>
+
+        <!-- Contact CTA -->
+        <div class="text-center py-3">
+          <p class="mb-3">Questions about your order?</p>
+          <a href="{% url 'page-contact' %}" class="btn btn-dark">Contact Us</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}
