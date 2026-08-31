@@ -12,12 +12,20 @@
   <div class="container" style="position:relative; z-index:1;">
     <div class="row justify-content-center text-center">
       <div class="col-xl-7 col-lg-9">
-        <h1 class="text-white ft-bold mb-3" style="font-size:2.8rem;">{{ site.hero_heading }}</h1>
+        <svg width="52" height="52" viewBox="0 0 200 200" class="mb-3" aria-hidden="true">
+          <path fill="#e9e2cf" d="M24,168 Q100,128 176,168 L176,183 Q100,201 24,183 Z"/>
+          <path fill="none" stroke="#e9e2cf" stroke-width="9" stroke-linecap="round" d="M100,150 C93,118 96,86 99,54"/>
+          <path fill="#93a374" d="M99,127 C70,110 46,88 34,64 C58,68 84,84 99,105 C114,84 140,68 164,64 C152,88 128,110 99,127 Z"/>
+          <path fill="#93a374" d="M99,96 C80,84 64,68 56,50 C72,53 90,64 99,80 C108,64 126,53 142,50 C134,68 118,84 99,96 Z"/>
+          <path fill="#c2a262" d="M99,54 C90,42 92,28 99,16 C106,28 108,42 99,54 Z"/>
+        </svg>
+        <h1 class="text-white ft-bold mb-3" style="font-family:'Fraunces',serif; font-size:2.8rem;">{{ site.hero_heading }}</h1>
         {% if site.hero_subheading %}
         <p class="text-white-50 fs-md mb-4">{{ site.hero_subheading }}</p>
         {% endif %}
         {% if site.hero_cta_text %}
-        <a href="{{ site.hero_cta_url|default:'#' }}" class="btn btn-light btn-lg px-5">
+        <a href="{{ site.hero_cta_url|default:'#' }}" class="btn btn-lg px-5"
+           style="background:#c2a262; color:#171310; border:none; font-weight:600;">
           {{ site.hero_cta_text }}
         </a>
         {% endif %}

@@ -3,11 +3,11 @@
 <html lang="zxx">
 	<head>
 		<meta charset="utf-8" />
-        <title>{% block title %}Kumo- Django Fashion eCommerce Template{% endblock %}</title>
+        <title>{% block title %}{{ site.site_name|default:"Seedling Society" }}{% endblock %}</title>
 		{% block meta %}
-		<meta name="author" content="Shreethemes" />
-		<meta content="Fashion eCommerce Template" name="description" />
-        <meta content="Fashion,eCommerce" name="keywords" />
+		<meta name="author" content="{{ site.site_name|default:'Seedling Society' }}" />
+		<meta content="{{ site.tagline|default:'A neighborhood place to trade what you grow.' }}" name="description" />
+        <meta content="local produce swap,garden trade,seedlings,homegrown,farmers market" name="keywords" />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="website" content="https://shreethemes.in" />
         <meta name="email" content="support@shreethemes.in" />
@@ -20,6 +20,9 @@
 		 
         <!-- Custom CSS -->
         <link href="{% static 'app/css/styles.css' %}" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 
         <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
