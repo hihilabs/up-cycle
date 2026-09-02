@@ -1,0 +1,61 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{% block title %}{{ site.site_name|default:"Seedling Society" }}{% endblock %}</title>
+<meta name="theme-color" content="#121210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Seedling Society">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="manifest" href="{% static 'app/manifest.json' %}">
+<link rel="apple-touch-icon" href="{% static 'app/img/icons/icon-192.png' %}">
+<link rel="icon" href="{% static 'app/img/icons/icon-192.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<link href="{% static 'app/css/app-shell.css' %}" rel="stylesheet">
+{% block css %}{% endblock %}
+</head>
+<body>
+<div class="ss-app">
+  <header class="ss-header">
+    <a href="{% url 'swap:board' %}" class="ss-wordmark">🌱 Seedling Society</a>
+    <div class="ss-header-actions">
+      {% block header_actions %}
+      {% if user.is_authenticated %}
+        <a href="{% url 'account-profile' %}" class="ss-icon-btn" aria-label="Profile">👤</a>
+      {% else %}
+        <a href="{% url 'account-login' %}" class="ss-icon-btn" aria-label="Sign in">👤</a>
+      {% endif %}
+      {% endblock %}
+    </div>
+  </header>
+
+  <main class="ss-main">
+    {% if messages %}
+    <ul class="ss-messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="ss-tabbar">
+    <div class="ss-tabbar-inner">
+      <a href="{% url 'swap:board' %}" class="ss-tab {% if active_tab == 'swap' %}active{% endif %}">
+        <span class="ss-tab-icon">🌱</span> The Swap
+      </a>
+      <a href="{% url 'shop-tab' %}" class="ss-tab {% if active_tab == 'shop' %}active{% endif %}">
+        <span class="ss-tab-icon">🛍️</span> Shop
+      </a>
+    </div>
+  </nav>
+</div>
+
+<script src="{% static 'app/js/app-shell.js' %}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

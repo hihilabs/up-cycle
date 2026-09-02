@@ -32,6 +32,14 @@ class SiteSettings(models.Model):
     youtube_url   = models.URLField(blank=True)
     facebook_url  = models.URLField(blank=True)
 
+    # The Swap (community barter board)
+    swap_invite_code = models.CharField(
+        max_length=80, blank=True,
+        help_text='Leave blank for open registration. When set, new members must'
+                  ' enter this code to join the Swap.')
+    swap_enabled = models.BooleanField(
+        default=True, help_text='Master switch for the Swap board.')
+
     class Meta:
         verbose_name        = 'Site Settings'
         verbose_name_plural = 'Site Settings'

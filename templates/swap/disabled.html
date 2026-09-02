@@ -1,0 +1,19 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block title %}The Swap is off · {{ site.site_name }}{% endblock %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<section class="middle py-5">
+  <div class="container text-center">
+    <p class="fs-1 mb-2">😴</p>
+    <h3 class="ft-bold mb-3">The Swap is taking a nap</h3>
+    <p class="text-muted">The board is currently turned off. Check back soon, or peek at the shop while you wait.</p>
+    <a href="{% url 'shop' %}" class="btn btn-dark mt-2">Back to the shop</a>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

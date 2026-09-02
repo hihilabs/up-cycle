@@ -1,0 +1,13 @@
+{% extends "Base/app_shell.html" %}
+{% block title %}{% if is_edit %}Edit listing{% else %}New listing{% endif %} — The Swap{% endblock %}
+{% block content %}
+<p class="ss-section-title">{% if is_edit %}Edit listing{% else %}New listing{% endif %}</p>
+<div class="ss-card" style="display:block;">
+  <form method="post" enctype="multipart/form-data" class="ss-form">
+    {% csrf_token %}
+    {% if from_garden %}<input type="hidden" name="from_garden" value="{{ from_garden }}">{% endif %}
+    {{ form.as_p }}
+    <button type="submit" class="ss-btn">{% if is_edit %}Save changes{% else %}Post it{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

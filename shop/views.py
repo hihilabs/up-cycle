@@ -23,6 +23,16 @@ def index(request):
     return render(request, 'shop/index.html', {'products': products})
 
 
+def app_shop_tab(request):
+    """Shop tab inside the app shell — a simple card grid linking into the
+    existing (unchanged) product detail/checkout flow below."""
+    products = Product.objects.filter(
+        is_active=True,
+        brand__in=[Product.BRAND_SS, Product.BRAND_ALL],
+    )
+    return render(request, 'shop/app_shop.html', {'products': products, 'active_tab': 'shop'})
+
+
 def detail(request, printful_id):
     product  = get_object_or_404(Product, printful_id=printful_id, is_active=True)
     variants = list(product.variants.filter(in_stock=True).order_by('name'))

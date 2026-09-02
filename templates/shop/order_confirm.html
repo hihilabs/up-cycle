@@ -16,7 +16,16 @@
           Your order <strong>#{{ order.id }}</strong> has been placed.
           A confirmation will be sent to <strong>{{ order.email }}</strong>.
         </p>
-        <a class="btn btn-dark" href="{% url 'shop' %}">Continue Shopping</a>
+        <div class="alert alert-success text-start mb-4">
+          <strong>🌱 Thank you.</strong> Every order keeps
+          <a href="{% url 'swap:board' %}" class="alert-link">The Swap</a> — our free
+          neighborhood barter board — running. No money changes hands there, yours did here.
+          That's how the whole thing stays free.
+        </div>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a class="btn btn-dark" href="{% url 'swap:board' %}">Browse The Swap</a>
+          <a class="btn btn-outline-dark" href="{% url 'shop' %}">Continue Shopping</a>
+        </div>
       </div>
     </div>
   </div>

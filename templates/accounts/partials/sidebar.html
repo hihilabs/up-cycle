@@ -21,6 +21,9 @@
         <li {% if active == 'profile' %}class="active"{% endif %}>
           <a href="{% url 'account-profile' %}"><i class="lni lni-user me-2"></i>Profile</a>
         </li>
+        <li {% if active == 'invite' %}class="active"{% endif %}>
+          <a href="{% url 'account-invite' %}"><i class="lni lni-user-plus me-2"></i>Invite Friends</a>
+        </li>
         <li>
           <a href="{% url 'account-logout' %}"><i class="lni lni-power-switch me-2"></i>Log Out</a>
         </li>

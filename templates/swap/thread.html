@@ -1,0 +1,42 @@
+{% extends "Base/app_shell.html" %}
+{% block title %}{{ thread.listing.crop.name }} — The Swap{% endblock %}
+{% block content %}
+
+<p class="ss-section-title">{{ thread.listing.crop.emoji }} {{ thread.listing.crop.name }}</p>
+<p class="ss-card-meta" style="margin-top:-8px; margin-bottom:14px;">
+  with {{ other.profile.garden_name|default:other.username }} · {{ thread.get_status_display }}
+</p>
+
+{% if is_poster and thread.status == 'open' %}
+<div style="display:flex; gap:8px; margin-bottom:16px;">
+  <a href="{% url 'swap:thread-accept' thread.pk %}" class="ss-btn" style="flex:1;">Accept</a>
+  <a href="{% url 'swap:thread-decline' thread.pk %}" class="ss-btn" style="background:var(--ss-surface); color:var(--ss-text); border:1px solid var(--ss-border); flex:1;">Decline</a>
+</div>
+{% elif is_poster and thread.status == 'accepted' %}
+<div style="margin-bottom:16px;">
+  <a href="{% url 'swap:thread-complete' thread.pk %}" class="ss-btn">Mark swap complete</a>
+</div>
+{% elif not is_poster and thread.is_live %}
+<div style="margin-bottom:16px;">
+  <a href="{% url 'swap:thread-cancel' thread.pk %}" class="ss-btn" style="background:var(--ss-surface); color:var(--ss-text); border:1px solid var(--ss-border);">Cancel offer</a>
+</div>
+{% endif %}
+
+<div class="ss-card" style="display:block; padding:14px;">
+  {% for m in thread_messages %}
+  <div class="ss-thread-msg {% if m.sender_id == user.pk %}mine{% else %}theirs{% endif %}">
+    {{ m.body|linebreaksbr }}
+    <div class="meta">{{ m.sender.profile.garden_name|default:m.sender.username }} · {{ m.created_at|date:"M j, g:i A" }}</div>
+  </div>
+  {% empty %}
+  <p class="ss-empty">No messages yet.</p>
+  {% endfor %}
+</div>
+
+<form method="post" class="ss-form" style="margin-top:14px;">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="ss-btn">Send</button>
+</form>
+
+{% endblock %}

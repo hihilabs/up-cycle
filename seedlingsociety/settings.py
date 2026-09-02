@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'shop',
     'accounts',
+    'swap',
 ]
 
 MIDDLEWARE = [
@@ -89,4 +90,47 @@ NOWPAYMENTS_PUBLIC_KEY = config('NOWPAYMENTS_PUBLIC_KEY', default='')
 NOWPAYMENTS_IPN_SECRET = config('NOWPAYMENTS_IPN_SECRET', default='')
 NOWPAYMENTS_IPN_URL = config('NOWPAYMENTS_IPN_URL', default='')
 
+# Email alerts (The Swap). Falls back to the console backend when no SMTP host
+# is configured so the app never breaks; set EMAIL_HOST+ in .env to go live.
+EMAIL_HOST         = config('EMAIL_HOST', default='')
+EMAIL_PORT         = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_HOST_USER    = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_USE_TLS      = config('EMAIL_USE_TLS', default=True, cast=bool)
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL',
+                            default='Seedling Society <no-reply@seedlingsociety.com>')
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+if EMAIL_HOST:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# SMS login (The Swap / accounts). No password login — a 6-digit code is
+# texted to the member's phone. Blank creds → sms.py prints the code to the
+# console instead of sending, so local dev and a not-yet-configured prod
+# never break.
+TWILIO_SID   = config('TWILIO_SID', default='')
+TWILIO_TOKEN = config('TWILIO_TOKEN', default='')
+TWILIO_FROM  = config('TWILIO_FROM', default='')
+
+# Stay signed in on this device once verified — that's the point of a code
+# login instead of a password: see it once per device, not every visit.
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 365
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+SESSION_SAVE_EVERY_REQUEST = True
+
+# Web push (new Swap messages/matches). VAPID keypair generated once and
+# committed to disk (gitignored, not to .env) since it's a fixed identity,
+# not a rotating secret; blank admin email still works, just less polite to
+# push relays.
+VAPID_PRIVATE_KEY_PATH = BASE_DIR / 'seedlingsociety' / 'vapid_private.pem'
+VAPID_PUBLIC_KEY  = 'BLkLrUM1DDvx5il6Hwl-eifFxpA7W0LMcRaYCbBWXAikJe3z9GTlElFr_RKx1thDqJ0wl9SuBPy-ETW8gKGwB6o'
+VAPID_ADMIN_EMAIL = config('VAPID_ADMIN_EMAIL', default='hello@seedlingsociety.com')
+
+# Auto-post new Swap listings to social. All blank by default — each channel
+# silently no-ops until real credentials are set, same pattern as EMAIL_HOST
+# above. See swap/social.py.
+BLUESKY_HANDLE        = config('BLUESKY_HANDLE', default='')
+BLUESKY_APP_PASSWORD  = config('BLUESKY_APP_PASSWORD', default='')
+DISCORD_WEBHOOK_SWAP  = config('DISCORD_WEBHOOK_SWAP', default='')
+BUFFER_ACCESS_TOKEN   = config('BUFFER_ACCESS_TOKEN', default='')

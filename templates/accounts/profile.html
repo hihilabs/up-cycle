@@ -31,23 +31,45 @@
 
         <form method="post" class="border p-4 rounded">
           {% csrf_token %}
+          {% for err in form.non_field_errors %}
+          <div class="alert alert-danger">{{ err }}</div>
+          {% endfor %}
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label ft-medium">First Name</label>
-              <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+              <input type="text" name="first_name" class="form-control" value="{{ form.first_name.value|default:'' }}">
             </div>
             <div class="col-md-6">
               <label class="form-label ft-medium">Last Name</label>
-              <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+              <input type="text" name="last_name" class="form-control" value="{{ form.last_name.value|default:'' }}">
             </div>
             <div class="col-12">
               <label class="form-label ft-medium">Email</label>
-              <input type="email" name="email" class="form-control" value="{{ user.email }}">
-              <small class="text-muted">Used to look up your order history.</small>
+              <input type="email" name="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" value="{{ form.email.value|default:'' }}">
+              <small class="text-muted">Used for account lookups and swap alerts.</small>
+              {% for err in form.email.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
             </div>
             <div class="col-12">
               <label class="form-label ft-medium">Username</label>
               <input type="text" class="form-control" value="{{ user.username }}" disabled>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label ft-medium">Phone</label>
+              <input type="text" name="phone" class="form-control" value="{{ form.phone.value|default:'' }}">
+              <small class="text-muted">Also works as a login identifier.</small>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label ft-medium">Where do you garden?</label>
+              <input type="text" name="area" class="form-control" value="{{ form.area.value|default:'' }}">
+            </div>
+            <div class="col-12">
+              <label class="form-label ft-medium">Garden name</label>
+              <input type="text" name="garden_name" class="form-control" value="{{ form.garden_name.value|default:'' }}">
+              <small class="text-muted">e.g. "Back Forty Balcony" — shown on your swap listings.</small>
+            </div>
+            <div class="col-12">
+              <label class="form-label ft-medium">About your garden</label>
+              <textarea name="bio" rows="4" class="form-control">{{ form.bio.value|default:'' }}</textarea>
             </div>
             <div class="col-12">
               <button type="submit" class="btn btn-dark">Save Changes</button>

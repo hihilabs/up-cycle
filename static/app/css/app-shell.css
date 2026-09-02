@@ -1,0 +1,268 @@
+/* Seedling Society app shell — dark, card-based, tab-bar layout.
+   Deliberately separate from styles.css (the stock Kumo/shreethemes theme
+   still used by the storefront/checkout pages) rather than fighting a
+   5000+ line vendor stylesheet for a handful of screens. */
+
+:root {
+  --ss-bg:        #121210;
+  --ss-surface:   #1c1c19;
+  --ss-border:    #2c2c28;
+  --ss-text:      #f0ede4;
+  --ss-text-dim:  #a8a49a;
+  --ss-accent:    #93a374;   /* sage green, matches the hero sprout mark */
+  --ss-accent-2:  #c2a262;   /* warm gold, matches hero CTA */
+  --ss-radius:    14px;
+  --app-w:        480px;
+}
+
+@media (min-width: 768px)  { :root { --app-w: 640px; } }
+@media (min-width: 1100px) { :root { --app-w: 760px; } }
+
+.ss-app {
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ss-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-top, 0px));
+  padding-top: max(14px, env(safe-area-inset-top, 0px));
+  background: rgba(18, 18, 16, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ss-border);
+}
+
+.ss-wordmark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ss-text);
+  text-decoration: none;
+}
+
+.ss-header-actions { display: flex; align-items: center; gap: 6px; }
+
+.ss-icon-btn {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--ss-text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.ss-icon-btn:hover { background: var(--ss-surface); color: var(--ss-text); }
+
+.ss-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--app-w);
+  margin: 0 auto;
+  padding: 14px 14px calc(80px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+
+/* Bottom tab bar */
+.ss-tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(18, 18, 16, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--ss-border);
+  padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.ss-tabbar-inner { display: flex; width: 100%; max-width: var(--app-w); }
+.ss-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  color: var(--ss-text-dim);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.ss-tab .ss-tab-icon { font-size: 1.25rem; line-height: 1; }
+.ss-tab.active { color: var(--ss-accent); background: rgba(147, 163, 116, 0.12); }
+
+/* Cards (listings / products) */
+.ss-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.ss-card {
+  display: flex;
+  gap: 12px;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 12px;
+  text-decoration: none;
+  color: var(--ss-text);
+}
+.ss-card:hover { border-color: var(--ss-accent); }
+.ss-card-thumb {
+  width: 64px; height: 64px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: #26261f center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+}
+.ss-card-body { flex: 1; min-width: 0; }
+.ss-card-title { font-weight: 600; font-size: 0.95rem; margin: 0 0 2px; }
+.ss-card-meta { font-size: 0.8rem; color: var(--ss-text-dim); margin: 0; }
+.ss-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+.ss-badge-extra  { background: rgba(147, 163, 116, 0.18); color: var(--ss-accent); }
+.ss-badge-want   { background: rgba(194, 162, 98, 0.18); color: var(--ss-accent-2); }
+
+/* Filter bar */
+.ss-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+.ss-filters input[type="search"],
+.ss-filters select {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  color: var(--ss-text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+.ss-filters input[type="search"] { flex: 1; min-width: 120px; }
+
+/* Floating action button */
+.ss-fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--ss-accent);
+  color: #14150f;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  text-decoration: none;
+}
+
+/* Auth screens (login / verify / finish setup) */
+.ss-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.ss-auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 28px 24px;
+}
+.ss-auth-card h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.4rem;
+  margin: 0 0 6px;
+}
+.ss-auth-card p.ss-sub { color: var(--ss-text-dim); font-size: 0.9rem; margin: 0 0 20px; }
+.ss-auth-card label { display: block; font-size: 0.8rem; color: var(--ss-text-dim); margin-bottom: 6px; }
+.ss-auth-card input[type="text"],
+.ss-auth-card input[type="tel"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--ss-bg);
+  border: 1px solid var(--ss-border);
+  color: var(--ss-text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.ss-auth-card input:focus { outline: none; border-color: var(--ss-accent); }
+.ss-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--ss-accent);
+  color: #14150f;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ss-btn:hover { opacity: 0.92; }
+.ss-auth-alt { text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--ss-text-dim); }
+.ss-auth-alt a { color: var(--ss-accent); text-decoration: none; }
+.ss-errors { color: #e08a8a; font-size: 0.85rem; margin: -8px 0 14px; }
+.ss-messages { margin-bottom: 14px; }
+.ss-messages li { list-style: none; font-size: 0.85rem; padding: 8px 12px; border-radius: 8px; background: rgba(147,163,116,0.12); color: var(--ss-accent); margin-bottom: 6px; }
+
+/* Generic form styling — wrap any Django {{ form.as_p }} in .ss-form */
+.ss-form p { margin: 0 0 14px; }
+.ss-form label { display: block; font-size: 0.8rem; color: var(--ss-text-dim); margin-bottom: 6px; }
+.ss-form input[type="text"], .ss-form input[type="number"], .ss-form input[type="tel"],
+.ss-form input[type="email"], .ss-form input[type="file"],
+.ss-form select, .ss-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  color: var(--ss-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+.ss-form textarea { resize: vertical; min-height: 80px; }
+.ss-form input:focus, .ss-form select:focus, .ss-form textarea:focus { outline: none; border-color: var(--ss-accent); }
+.ss-form .helptext { display: block; font-size: 0.75rem; color: var(--ss-text-dim); margin-top: 4px; }
+.ss-form ul.errorlist { color: #e08a8a; font-size: 0.82rem; margin: 0 0 6px; padding: 0; list-style: none; }
+.ss-section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; margin: 0 0 12px; }
+.ss-empty { text-align: center; padding: 32px 16px; color: var(--ss-text-dim); }
+.ss-thread-msg { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 85%; }
+.ss-thread-msg.mine { background: var(--ss-accent); color: #14150f; margin-left: auto; }
+.ss-thread-msg.theirs { background: var(--ss-surface); border: 1px solid var(--ss-border); }
+.ss-thread-msg .meta { font-size: 0.7rem; opacity: 0.7; margin-top: 4px; }

@@ -1,0 +1,17 @@
+{% extends "Base/auth_shell.html" %}
+{% block title %}Enter your code — Seedling Society{% endblock %}
+{% block content %}
+<h1>Check your texts</h1>
+<p class="ss-sub">We sent a code to {{ phone }}.</p>
+<form method="post">
+  {% csrf_token %}
+  <label for="id_code">{{ form.code.label }}</label>
+  {{ form.code }}
+  {% if form.code.errors %}<div class="ss-errors">{{ form.code.errors|join:" " }}</div>{% endif %}
+  <button type="submit" class="ss-btn">Sign in</button>
+</form>
+<p class="ss-auth-alt">
+  Didn't get it? <a href="{% url 'account-resend' %}">Send it again</a>
+  · <a href="{% url 'account-login' %}">Use a different number</a>
+</p>
+{% endblock %}

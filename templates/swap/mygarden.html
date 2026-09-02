@@ -1,0 +1,81 @@
+{% extends "Base/base.html" %}
+{% load static %}
+
+{% block title %}My Garden · The Swap{% endblock %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<div class="gray py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'swap:board' %}">The Swap</a></li>
+        <li class="breadcrumb-item active" aria-current="page">My Garden</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="middle py-4">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+      <div>
+        <h3 class="ft-bold mb-0">🌿 My Garden</h3>
+        <p class="text-muted mb-0">What you're growing. Your garden feeds the Swap.</p>
+      </div>
+      <a href="{% url 'swap:garden-add' %}" class="btn btn-success text-white">+ Add a crop</a>
+    </div>
+
+    {% if messages %}
+    {% for msg in messages %}<div class="alert alert-{{ msg.tags|default:'info' }}">{{ msg }}</div>{% endfor %}
+    {% endif %}
+
+    {% if entries %}
+    <div class="row g-3">
+      {% for e in entries %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <span class="fs-2">{{ e.crop.emoji }}</span>
+              <span class="badge
+                {% if e.status == 'harvesting' %}bg-success
+                {% elif e.status == 'growing' %}bg-primary
+                {% elif e.status == 'planting' %}bg-warning text-dark
+                {% else %}bg-secondary{% endif %}">{{ e.get_status_display }}</span>
+            </div>
+            <h5 class="ft-bold mb-0">{{ e.crop.name }}
+              {% if e.variety %}<span class="small text-muted fw-normal">({{ e.variety }})</span>{% endif %}
+            </h5>
+            <div class="small text-muted mb-2">{{ e.get_season_display }}</div>
+            {% if e.notes %}<p class="small text-muted mb-2">{{ e.notes|truncatechars:90 }}</p>{% endif %}
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="{% url 'swap:new' %}?from_garden={{ e.pk }}" class="btn btn-sm btn-outline-success">There's extra →</a>
+              <a href="{% url 'swap:new' %}?from_garden={{ e.pk }}&kind=want" class="btn btn-sm btn-outline-warning">Trade for</a>
+              <a href="{% url 'swap:garden-edit' pk=e.pk %}" class="btn btn-sm btn-outline-dark">Edit</a>
+              <form method="post" action="{% url 'swap:garden-delete' pk=e.pk %}" class="d-inline"
+                    onsubmit="return confirm('Remove this crop from your garden?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none">Remove</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <p class="fs-3 mb-2">🌱</p>
+      <p>Your garden is empty.</p>
+      <p>Add what you're growing — then it's one tap to post an extra or a want.</p>
+      <a href="{% url 'swap:garden-add' %}" class="btn btn-success text-white mt-2">Add your first crop</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

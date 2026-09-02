@@ -1,0 +1,65 @@
+{% extends "Base/app_shell.html" %}
+{% load swap_extras %}
+{% block title %}My Swap — Seedling Society{% endblock %}
+{% block content %}
+
+<p class="ss-section-title">My listings</p>
+{% if listings %}
+<div class="ss-card-grid">
+  {% for listing in listings %}
+  <a href="{{ listing.get_absolute_url }}" class="ss-card">
+    <div class="ss-card-thumb">{{ listing.crop.emoji|default:"🌱" }}</div>
+    <div class="ss-card-body">
+      <p class="ss-card-title">{{ listing.crop.name }}</p>
+      <span class="ss-badge {% if listing.listing_type == 'want' %}ss-badge-want{% else %}ss-badge-extra{% endif %}">
+        {{ listing.get_status_display }}
+      </span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ss-empty">You haven't posted anything yet.</p>
+{% endif %}
+
+<p class="ss-section-title" style="margin-top:24px;">Incoming offers</p>
+{% if incoming %}
+<div class="ss-card-grid">
+  {% for t in incoming %}
+  <a href="{% url 'swap:thread' t.pk %}" class="ss-card">
+    <div class="ss-card-body">
+      <p class="ss-card-title">
+        {{ t.listing.crop.name }}
+        {% with unread=in_counts|get_item:t.pk %}{% if unread %}<span class="ss-badge ss-badge-want">{{ unread }} new</span>{% endif %}{% endwith %}
+      </p>
+      <p class="ss-card-meta">from {{ t.initiator.profile.garden_name|default:t.initiator.username }} · {{ t.get_status_display }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ss-empty">No one's offered on your listings yet.</p>
+{% endif %}
+
+<p class="ss-section-title" style="margin-top:24px;">Your offers</p>
+{% if my_threads %}
+<div class="ss-card-grid">
+  {% for t in my_threads %}
+  <a href="{% url 'swap:thread' t.pk %}" class="ss-card">
+    <div class="ss-card-body">
+      <p class="ss-card-title">
+        {{ t.listing.crop.name }}
+        {% with unread=my_counts|get_item:t.pk %}{% if unread %}<span class="ss-badge ss-badge-want">{{ unread }} new</span>{% endif %}{% endwith %}
+      </p>
+      <p class="ss-card-meta">{{ t.get_status_display }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ss-empty">You haven't offered on anything yet.</p>
+{% endif %}
+
+<a href="{% url 'swap:new' %}" class="ss-fab" aria-label="New listing">+</a>
+
+{% endblock %}

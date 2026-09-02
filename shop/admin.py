@@ -26,6 +26,9 @@ class SiteSettingsAdmin(admin.ModelAdmin):
                 'twitter_url', 'youtube_url', 'facebook_url',
             ),
         }),
+        ('The Swap', {
+            'fields': ('swap_enabled', 'swap_invite_code'),
+        }),
     )
     readonly_fields = ('logo_preview', 'logo_light_preview', 'hero_bg_preview')
 

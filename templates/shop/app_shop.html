@@ -1,0 +1,22 @@
+{% extends "Base/app_shell.html" %}
+{% block title %}Shop — Seedling Society{% endblock %}
+{% block content %}
+<p class="ss-section-title">Shop</p>
+{% if products %}
+<div class="ss-card-grid">
+  {% for product in products %}
+  <a href="{% url 'product-detail' product.printful_id %}" class="ss-card">
+    <div class="ss-card-thumb" {% if product.thumbnail_url %}style="background-image:url('{{ product.thumbnail_url }}')"{% endif %}>
+      {% if not product.thumbnail_url %}🛍️{% endif %}
+    </div>
+    <div class="ss-card-body">
+      <p class="ss-card-title">{{ product.name }}</p>
+      {% if product.price_usdt %}<p class="ss-card-meta">${{ product.price_usdt }}</p>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ss-empty">Nothing in the shop yet — check back soon.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "Base/app_shell.html" %}
+{% block title %}The Swap — Seedling Society{% endblock %}
+{% block content %}
+
+<div style="display:flex; gap:8px; margin-bottom:12px;">
+  <a href="{% url 'swap:board' %}" class="ss-btn" style="{% if kind != 'wants' %}background:var(--ss-accent);{% else %}background:var(--ss-surface); color:var(--ss-text); border:1px solid var(--ss-border);{% endif %} flex:1;">🌱 Have Extra</a>
+  <a href="{% url 'swap:wants' %}" class="ss-btn" style="{% if kind == 'wants' %}background:var(--ss-accent);{% else %}background:var(--ss-surface); color:var(--ss-text); border:1px solid var(--ss-border);{% endif %} flex:1;">🔍 Looking For</a>
+</div>
+
+<form method="get" class="ss-filters">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search crops, notes, area…">
+  <select name="category" onchange="this.form.submit()">
+    <option value="">All categories</option>
+    {% for value, label in categories %}
+    <option value="{{ value }}" {% if value == current_category %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  {% if areas %}
+  <select name="area" onchange="this.form.submit()">
+    <option value="">All areas</option>
+    {% for a in areas %}
+    <option value="{{ a }}" {% if a == current_area %}selected{% endif %}>{{ a }}</option>
+    {% endfor %}
+  </select>
+  {% endif %}
+</form>
+
+{% if listings %}
+<div class="ss-card-grid">
+  {% for listing in listings %}
+  <a href="{{ listing.get_absolute_url }}" class="ss-card">
+    <div class="ss-card-thumb" {% if listing.photo %}style="background-image:url('{{ listing.photo.url }}')"{% endif %}>
+      {% if not listing.photo %}{{ listing.crop.emoji|default:"🌱" }}{% endif %}
+    </div>
+    <div class="ss-card-body">
+      <p class="ss-card-title">{{ listing.crop.name }}{% if listing.quantity %} · {{ listing.quantity }} {{ listing.unit_label }}{% endif %}</p>
+      <p class="ss-card-meta">
+        {% if listing.area %}📍 {{ listing.area }}{% else %}by {{ listing.member.profile.garden_name|default:listing.member.username }}{% endif %}
+      </p>
+      <span class="ss-badge {% if listing.listing_type == 'want' %}ss-badge-want{% else %}ss-badge-extra{% endif %}">
+        {{ listing.get_listing_type_display }}
+      </span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+{% if listings.has_other_pages %}
+<div style="display:flex; justify-content:center; gap:10px; margin-top:16px;">
+  {% if listings.has_previous %}<a href="?page={{ listings.previous_page_number }}" class="ss-icon-btn">‹</a>{% endif %}
+  <span class="ss-card-meta" style="align-self:center;">{{ listings.number }} / {{ listings.paginator.num_pages }}</span>
+  {% if listings.has_next %}<a href="?page={{ listings.next_page_number }}" class="ss-icon-btn">›</a>{% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="ss-card" style="justify-content:center; text-align:center; flex-direction:column; padding:32px 16px;">
+  <p class="ss-card-title">Nothing here yet</p>
+  <p class="ss-card-meta">Be the first to post {% if kind == 'wants' %}what you're looking for{% else %}what you've got extra of{% endif %}.</p>
+</div>
+{% endif %}
+
+<a href="{% url 'swap:new' %}" class="ss-fab" aria-label="New listing">+</a>
+
+{% endblock %}
