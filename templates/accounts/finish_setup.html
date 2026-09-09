@@ -2,7 +2,7 @@
 {% block title %}Welcome — Seedling Society{% endblock %}
 {% block content %}
 <h1>Almost there</h1>
-<p class="ss-sub">{{ phone }} is verified. One more step.</p>
+<p class="ss-sub">{{ email }} is verified. One more step.</p>
 <form method="post">
   {% csrf_token %}
   <label for="id_username">{{ form.username.label }}</label>

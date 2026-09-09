@@ -14,7 +14,7 @@ class MemberProfile(models.Model):
     user        = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                        related_name='profile')
     phone       = models.CharField(max_length=30, blank=True, null=True, unique=True,
-                                   help_text='Used as an alternative login identifier')
+                                   help_text='Optional — lets other members reach you directly')
     area        = models.CharField(max_length=120, blank=True,
                                    help_text='Neighborhood / zone you garden in')
     garden_name = models.CharField(max_length=120, blank=True,
@@ -79,11 +79,11 @@ class MemberInvite(models.Model):
 
 
 class LoginCode(models.Model):
-    """A 6-digit code texted to a phone for sign-in. Short-lived, one-time —
-    the login/verify views are the only place this is read; never shown to
-    the user as anything but 'the code we texted you'."""
+    """A 6-digit code emailed for sign-in. Short-lived, one-time — the
+    login/verify views are the only place this is read; never shown to
+    the user as anything but 'the code we emailed you'."""
 
-    phone      = models.CharField(max_length=30)
+    email      = models.CharField(max_length=254)
     code       = models.CharField(max_length=6)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()
@@ -93,24 +93,24 @@ class LoginCode(models.Model):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f'{self.phone} @ {self.created_at:%Y-%m-%d %H:%M}'
+        return f'{self.email} @ {self.created_at:%Y-%m-%d %H:%M}'
 
     @property
     def is_valid(self):
         return self.used_at is None and timezone.now() < self.expires_at
 
     @classmethod
-    def issue(cls, phone, ttl_minutes=10):
+    def issue(cls, email, ttl_minutes=10):
         return cls.objects.create(
-            phone=phone,
+            email=email,
             code=f'{random.randint(0, 999999):06d}',
             expires_at=timezone.now() + timezone.timedelta(minutes=ttl_minutes),
         )
 
     @classmethod
-    def recently_sent(cls, phone, within_seconds=60):
+    def recently_sent(cls, email, within_seconds=60):
         cutoff = timezone.now() - timezone.timedelta(seconds=within_seconds)
-        return cls.objects.filter(phone=phone, created_at__gte=cutoff).exists()
+        return cls.objects.filter(email=email, created_at__gte=cutoff).exists()
 
 
 class PushSubscription(models.Model):

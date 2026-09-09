@@ -12,21 +12,31 @@ from django.views.decorators.http import require_POST
 
 from shop.models import Order
 
-from . import sms
-from .forms import PhoneForm, CodeForm, FinishSetupForm, ProfileForm
+from . import mailer
+from .forms import EmailForm, CodeForm, FinishSetupForm, ProfileForm
 from .models import LoginCode, MemberInvite, MemberProfile, PushSubscription
 
 User = get_user_model()
 
 
-SESSION_PENDING_PHONE  = 'pending_phone'
-SESSION_VERIFIED_PHONE = 'verified_phone'
+SESSION_PENDING_EMAIL  = 'pending_email'
+SESSION_VERIFIED_EMAIL = 'verified_email'
 
 
-def _create_member(username, phone, garden_name, area, invite_code):
-    user = User(username=username)
-    user.set_unusable_password()
-    user.save()  # signal creates the bare MemberProfile
+def _create_member(username, email, garden_name, area, invite_code):
+    # get_or_create on email, not User(...).save() unconditionally: verify_view
+    # only routes here when NO user has this email at that moment, but nothing
+    # stops a double form-submit (two tabs, a slow network retry) from racing
+    # two finish_setup POSTs for the same email through at once. User.email has
+    # no DB-level uniqueness, and login is now `email__iexact=...).first()`, so
+    # a second row with the same email would make login silently nondeterministic
+    # -- which of two accounts you land in depends on primary-key order. Reusing
+    # the existing row on a race is the correct outcome here (same person,
+    # same email), not a rejected 'try again'.
+    user, created = User.objects.get_or_create(email=email, defaults={'username': username})
+    if created:
+        user.set_unusable_password()
+        user.save()  # signal creates the bare MemberProfile
 
     invited_by = None
     if invite_code:
@@ -36,75 +46,75 @@ def _create_member(username, phone, garden_name, area, invite_code):
             MemberInvite.objects.filter(pk=invite.pk).update(used=invite.used + 1)
 
     MemberProfile.objects.filter(user=user).update(
-        phone=phone, garden_name=garden_name, area=area, invited_by=invited_by,
+        garden_name=garden_name, area=area, invited_by=invited_by,
     )
     return user
 
 
 def login_view(request):
-    """Step 1: enter your phone number."""
+    """Step 1: enter your email address."""
     if request.user.is_authenticated:
         return redirect('account-dashboard')
 
     if request.method == 'POST':
-        form = PhoneForm(request.POST)
+        form = EmailForm(request.POST)
         if form.is_valid():
-            phone = form.cleaned_data['phone']
-            if LoginCode.recently_sent(phone):
-                messages.info(request, 'A code was just sent — check your texts.')
+            email = form.cleaned_data['email']
+            if LoginCode.recently_sent(email):
+                messages.info(request, 'A code was just sent — check your email.')
             else:
-                code_obj = LoginCode.issue(phone)
-                sms.send_login_code(phone, code_obj.code)
-            request.session[SESSION_PENDING_PHONE] = phone
+                code_obj = LoginCode.issue(email)
+                mailer.send_login_code(email, code_obj.code)
+            request.session[SESSION_PENDING_EMAIL] = email
             return redirect('account-verify')
     else:
-        form = PhoneForm()
+        form = EmailForm()
     return render(request, 'accounts/login.html', {'form': form})
 
 
 def verify_view(request):
-    """Step 2: enter the code we texted you."""
-    phone = request.session.get(SESSION_PENDING_PHONE)
-    if not phone:
+    """Step 2: enter the code we emailed you."""
+    email = request.session.get(SESSION_PENDING_EMAIL)
+    if not email:
         return redirect('account-login')
 
     if request.method == 'POST':
         form = CodeForm(request.POST)
         if form.is_valid():
             code = form.cleaned_data['code']
-            match = LoginCode.objects.filter(phone=phone, code=code, used_at__isnull=True).first()
+            match = LoginCode.objects.filter(email=email, code=code, used_at__isnull=True).first()
             if match and match.is_valid:
                 match.used_at = timezone.now()
                 match.save(update_fields=['used_at'])
-                request.session.pop(SESSION_PENDING_PHONE, None)
+                request.session.pop(SESSION_PENDING_EMAIL, None)
 
-                profile = MemberProfile.objects.filter(phone=phone).select_related('user').first()
-                if profile:
-                    login(request, profile.user)
+                user = User.objects.filter(email__iexact=email).first()
+                if user:
+                    login(request, user)
                     return redirect(request.GET.get('next') or 'swap:board')
 
-                request.session[SESSION_VERIFIED_PHONE] = phone
+                request.session[SESSION_VERIFIED_EMAIL] = email
                 return redirect('account-finish-setup')
             messages.error(request, "That code didn't match — try again.")
     else:
         form = CodeForm()
-    return render(request, 'accounts/verify.html', {'form': form, 'phone': phone})
+    return render(request, 'accounts/verify.html', {'form': form, 'email': email})
 
 
 def resend_code_view(request):
-    phone = request.session.get(SESSION_PENDING_PHONE)
-    if phone and not LoginCode.recently_sent(phone):
-        code_obj = LoginCode.issue(phone)
-        sms.send_login_code(phone, code_obj.code)
+    email = request.session.get(SESSION_PENDING_EMAIL)
+    if email and not LoginCode.recently_sent(email):
+        code_obj = LoginCode.issue(email)
+        mailer.send_login_code(email, code_obj.code)
         messages.success(request, 'Sent a new code.')
     return redirect('account-verify')
 
 
 def finish_setup_view(request):
-    """One-time step for a brand-new phone number: pick a display name, and
+    """One-time step for a brand-new email address: pick a display name, and
     an invite code if the community is gated."""
-    phone = request.session.get(SESSION_VERIFIED_PHONE)
-    if not phone:
+    email = request.session.get(SESSION_VERIFIED_EMAIL)
+    if not email:
         return redirect('account-login')
 
     if request.method == 'POST':
@@ -112,18 +122,18 @@ def finish_setup_view(request):
         if form.is_valid():
             user = _create_member(
                 username=form.cleaned_data['username'],
-                phone=phone,
+                email=email,
                 garden_name=form.cleaned_data['garden_name'],
                 area=form.cleaned_data['area'],
                 invite_code=form.cleaned_data['invite_code'],
             )
-            request.session.pop(SESSION_VERIFIED_PHONE, None)
+            request.session.pop(SESSION_VERIFIED_EMAIL, None)
             login(request, user)
             messages.success(request, f'Welcome to Seedling Society, {user.username}!')
             return redirect('swap:board')
     else:
         form = FinishSetupForm(invite_code=request.GET.get('invite', '').strip())
-    return render(request, 'accounts/finish_setup.html', {'form': form, 'phone': phone})
+    return render(request, 'accounts/finish_setup.html', {'form': form, 'email': email})
 
 
 def logout_view(request):

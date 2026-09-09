@@ -60,24 +60,21 @@ def validate_invite_code(code):
     raise ValidationError('That invite code is not valid.')
 
 
-class PhoneForm(forms.Form):
-    """Step 1 of sign-in: just a phone number."""
+class EmailForm(forms.Form):
+    """Step 1 of sign-in: just an email address."""
 
-    phone = forms.CharField(label='Phone number', max_length=30,
-                            widget=forms.TextInput(attrs={
-                                'inputmode': 'tel', 'autocomplete': 'tel',
-                                'placeholder': '(503) 555-0123', 'autofocus': True,
-                            }))
+    email = forms.EmailField(label='Email address',
+                             widget=forms.EmailInput(attrs={
+                                 'inputmode': 'email', 'autocomplete': 'email',
+                                 'placeholder': 'you@example.com', 'autofocus': True,
+                             }))
 
-    def clean_phone(self):
-        phone = normalize_phone(self.cleaned_data.get('phone', ''))
-        if len(phone) < 8:
-            raise ValidationError("That doesn't look like a real phone number.")
-        return phone
+    def clean_email(self):
+        return self.cleaned_data.get('email', '').strip().lower()
 
 
 class CodeForm(forms.Form):
-    """Step 2 of sign-in: the code we texted them."""
+    """Step 2 of sign-in: the code we emailed them."""
 
     code = forms.CharField(label='Code', max_length=6, min_length=6,
                            widget=forms.TextInput(attrs={

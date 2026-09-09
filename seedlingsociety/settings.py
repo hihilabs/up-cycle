@@ -101,14 +101,13 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL',
                             default='Seedling Society <no-reply@seedlingsociety.com>')
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 if EMAIL_HOST:
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_BACKEND = 'accounts.email_backend.LocalEmailBackend'
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# SMS login (The Swap / accounts). No password login — a 6-digit code is
-# texted to the member's phone. Blank creds → sms.py prints the code to the
-# console instead of sending, so local dev and a not-yet-configured prod
-# never break.
+# Sign-in is now email-only (mailer.py) — see EMAIL_HOST above. This Twilio
+# block is unused but left in place in case real SMS is wanted later; sms.py
+# still no-ops to the console without these creds.
 TWILIO_SID   = config('TWILIO_SID', default='')
 TWILIO_TOKEN = config('TWILIO_TOKEN', default='')
 TWILIO_FROM  = config('TWILIO_FROM', default='')
