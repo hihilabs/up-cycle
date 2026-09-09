@@ -1,7 +1,7 @@
 {
   "name": "Seedling Society",
   "short_name": "Seedling Society",
-  "description": "Trade what you grow. Shop what we make.",
+  "description": "Trade, give away, or shop what neighbors grow and make.",
   "start_url": "/swap/",
   "scope": "/",
   "display": "standalone",
