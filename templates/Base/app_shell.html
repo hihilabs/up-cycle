@@ -22,7 +22,24 @@
 <body>
 <div class="ss-app">
   <header class="ss-header">
-    <a href="{% url 'swap:board' %}" class="ss-wordmark">🌱 Seedling Society</a>
+    <a href="{% url 'swap:board' %}" class="ss-wordmark ss-brand-link">
+      {% if site.logo %}
+      <img src="{{ site.logo.url }}" alt="{{ site.site_name }}" class="ss-header-logo">
+      {% else %}
+      <!-- Same inline SVG mark as the shop nav (Base/navbar2.html) -- the PWA
+           shell was still using a bare emoji here, so the two halves of the
+           app looked like two different products until site.logo overrides
+           both at once. -->
+      <svg width="20" height="20" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#221c15" d="M24,168 Q100,128 176,168 L176,183 Q100,201 24,183 Z"/>
+        <path fill="none" stroke="#221c15" stroke-width="9" stroke-linecap="round" d="M100,150 C93,118 96,86 99,54"/>
+        <path fill="#4a6238" d="M99,127 C70,110 46,88 34,64 C58,68 84,84 99,105 C114,84 140,68 164,64 C152,88 128,110 99,127 Z"/>
+        <path fill="#4a6238" d="M99,96 C80,84 64,68 56,50 C72,53 90,64 99,80 C108,64 126,53 142,50 C134,68 118,84 99,96 Z"/>
+        <path fill="#8a6b2e" d="M99,54 C90,42 92,28 99,16 C106,28 108,42 99,54 Z"/>
+      </svg>
+      {% endif %}
+      {{ site.site_name|default:"Seedling Society" }}
+    </a>
     <div class="ss-header-actions">
       {% block header_actions %}
       {% if user.is_authenticated %}

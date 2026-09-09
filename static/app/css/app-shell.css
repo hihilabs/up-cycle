@@ -50,6 +50,8 @@
   color: var(--ss-text);
   text-decoration: none;
 }
+.ss-brand-link { display: flex; align-items: center; gap: 7px; }
+.ss-header-logo { height: 22px; width: auto; }
 
 .ss-header-actions { display: flex; align-items: center; gap: 6px; }
 
@@ -142,6 +144,7 @@
 }
 .ss-badge-extra  { background: rgba(147, 163, 116, 0.18); color: var(--ss-accent); }
 .ss-badge-want   { background: rgba(194, 162, 98, 0.18); color: var(--ss-accent-2); }
+.ss-badge-free   { background: rgba(194, 162, 98, 0.9); color: #221c15; font-weight: 700; }
 
 /* Filter bar */
 .ss-filters {

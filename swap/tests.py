@@ -200,3 +200,95 @@ class SwapTests(TestCase):
         self.login(self.alice)
         resp = self.client.get(reverse('swap:board'))
         self.assertContains(resp, 'taking a nap')
+
+class FreeListingTests(TestCase):
+    """The 'just take it, no trade needed' path (2026-09-09) -- the founding
+    use case for the whole board (Farmer John's extra tomatoes), previously
+    unbuildable: every listing implied a trade."""
+
+    def setUp(self):
+        SiteSettings.load()
+        self.alice = User.objects.create_user('alice', 'alice@example.com', 'pass')
+        self.bob = User.objects.create_user('bob', 'bob@example.com', 'pass')
+        self.tomato = make_crop('Tomato')
+        self.expires = timezone.now() + timedelta(days=7)
+
+    def _listing(self, **kw):
+        defaults = dict(member=self.alice, crop=self.tomato, listing_type=SwapListing.TYPE_EXTRA,
+                        expires_at=self.expires)
+        defaults.update(kw)
+        return SwapListing.objects.create(**defaults)
+
+    def test_is_free_defaults_to_false(self):
+        """Every listing made before this feature existed must stay a normal
+        barter listing, not silently become free."""
+        listing = self._listing()
+        self.assertFalse(listing.is_free)
+
+    def test_free_listing_shows_free_badge_on_the_board(self):
+        self._listing(is_free=True)
+        self.client.force_login(self.bob)
+        resp = self.client.get(reverse('swap:board'))
+        self.assertContains(resp, 'Free')
+
+    def test_barter_listing_does_not_show_free_badge(self):
+        listing = self._listing(is_free=False)
+        self.client.force_login(self.bob)
+        resp = self.client.get(reverse('swap:board'))
+        self.assertContains(resp, listing.get_listing_type_display())
+        self.assertNotContains(resp, '🎁')
+
+    def test_free_listing_hides_the_accepts_trade_line(self):
+        cucumber = make_crop('Cucumber', emoji='🥒')
+        listing = self._listing(is_free=True)
+        listing.accepts.add(cucumber)
+        self.client.force_login(self.bob)
+        resp = self.client.get(listing.get_absolute_url())
+        self.assertNotContains(resp, 'Open to:')
+
+    def test_barter_listing_shows_the_accepts_trade_line(self):
+        cucumber = make_crop('Cucumber', emoji='🥒')
+        listing = self._listing(is_free=False)
+        listing.accepts.add(cucumber)
+        self.client.force_login(self.bob)
+        resp = self.client.get(listing.get_absolute_url())
+        self.assertContains(resp, 'Open to:')
+
+    def test_free_listing_claim_copy_does_not_ask_what_you_offer(self):
+        """A free listing must not ask 'what would you trade for it?' --
+        that's the barter form's copy, wrong for something given away."""
+        listing = self._listing(is_free=True)
+        self.client.force_login(self.bob)
+        resp = self.client.get(listing.get_absolute_url())
+        self.assertContains(resp, "I'll take it")
+        self.assertNotContains(resp, 'What would you trade for it')
+
+    def test_barter_listing_claim_copy_asks_for_an_offer(self):
+        listing = self._listing(is_free=False)
+        self.client.force_login(self.bob)
+        resp = self.client.get(listing.get_absolute_url())
+        self.assertContains(resp, 'Send offer')
+
+    def test_new_listing_form_saves_is_free(self):
+        self.client.force_login(self.alice)
+        resp = self.client.post(reverse('swap:new'), {
+            'listing_type': SwapListing.TYPE_EXTRA,
+            'crop': self.tomato.pk,
+            'is_free': 'on',
+            'unit_label': 'lb',
+            'area': 'SE Portland',
+        })
+        listing = SwapListing.objects.filter(member=self.alice).latest('created_at')
+        self.assertTrue(listing.is_free)
+        self.assertEqual(resp.status_code, 302)
+
+    def test_new_listing_form_defaults_to_barter_when_box_unchecked(self):
+        self.client.force_login(self.alice)
+        self.client.post(reverse('swap:new'), {
+            'listing_type': SwapListing.TYPE_EXTRA,
+            'crop': self.tomato.pk,
+            'unit_label': 'lb',
+            'area': 'SE Portland',
+        })
+        listing = SwapListing.objects.filter(member=self.alice).latest('created_at')
+        self.assertFalse(listing.is_free)

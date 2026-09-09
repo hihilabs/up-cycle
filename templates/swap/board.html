@@ -37,9 +37,13 @@
       <p class="ss-card-meta">
         {% if listing.area %}📍 {{ listing.area }}{% else %}by {{ listing.member.profile.garden_name|default:listing.member.username }}{% endif %}
       </p>
+      {% if listing.is_free %}
+      <span class="ss-badge ss-badge-free">🎁 Free</span>
+      {% else %}
       <span class="ss-badge {% if listing.listing_type == 'want' %}ss-badge-want{% else %}ss-badge-extra{% endif %}">
         {{ listing.get_listing_type_display }}
       </span>
+      {% endif %}
     </div>
   </a>
   {% endfor %}

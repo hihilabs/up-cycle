@@ -127,6 +127,14 @@ def listing_detail(request, pk, slug=None):
             listing.member_id != request.user.pk and
             not my_threads.filter(status=SwapThread.STATUS_ACCEPTED).exists()):
         offer_form = OfferForm()
+        if listing.is_free:
+            # A free listing isn't a trade -- "what would you offer?" doesn't
+            # apply. Same underlying message/thread mechanism either way,
+            # just relabeled so the copy matches what's actually happening.
+            offer_form.fields['message'].label = 'Say hi'
+            offer_form.fields['message'].widget.attrs['placeholder'] = (
+                "Let them know you'd like it, and when works for pickup."
+            )
 
     return render(request, 'swap/listing_detail.html', {
         'listing': listing,

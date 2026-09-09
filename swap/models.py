@@ -107,6 +107,16 @@ class SwapListing(models.Model):
                                      related_name='listings',
                                      help_text='Optional — links this listing back to your growing list')
 
+    # Whether this needs anything back. The board's whole "have extra ->
+    # posts a want" flow assumed a trade until this was added -- there was no
+    # way to just give something away, which is the actual founding case this
+    # whole app exists for: Farmer John grew too much tomato, so he offers it
+    # up, no trade required. `accepts` is meaningless once this is set and
+    # the form/template hide it accordingly, but it stays on the row rather
+    # than being wiped server-side -- if someone unchecks Free later, whatever
+    # they'd already picked is still there instead of gone.
+    is_free      = models.BooleanField(default=False,
+                                       help_text='Just giving this away — no trade needed.')
     quantity     = models.PositiveIntegerField(null=True, blank=True,
                                                help_text='Extras only — about how much?')
     unit_label   = models.CharField(max_length=40, blank=True, default='bunch',

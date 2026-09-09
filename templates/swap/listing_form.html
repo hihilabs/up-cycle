@@ -1,13 +1,127 @@
 {% extends "Base/app_shell.html" %}
 {% block title %}{% if is_edit %}Edit listing{% else %}New listing{% endif %} — The Swap{% endblock %}
+{% block css %}
+<style>
+  /* Hand-built layout replacing {{ form.as_p }} -- that rendered every field
+     as an identical label+input pair in declaration order, with the photo
+     (the thing that actually gets a listing clicked on) buried in the
+     middle of a wall of text inputs no different-looking from each other. */
+  .ss-photo-drop {
+    position: relative; border: 1px dashed var(--ss-border); border-radius: 12px;
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    background: var(--ss-surface); overflow: hidden; margin-bottom: 16px;
+  }
+  .ss-photo-drop.has-image { border-style: solid; }
+  .ss-photo-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ss-photo-drop input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .ss-photo-hint { color: var(--ss-text-dim); font-size: 13px; text-align: center; pointer-events: none; }
+  .ss-photo-hint .ss-photo-icon { font-size: 28px; display: block; margin-bottom: 4px; }
+
+  .ss-toggle-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .ss-toggle-opt {
+    flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px;
+    border: 1px solid var(--ss-border); background: var(--ss-surface);
+    color: var(--ss-text-dim); cursor: pointer; font-weight: 600; font-size: 14px;
+  }
+  .ss-toggle-opt input { display: none; }
+  .ss-toggle-opt.ss-toggle-free.active { background: var(--ss-accent-2); color: #221c15; border-color: var(--ss-accent-2); }
+  .ss-toggle-opt.ss-toggle-barter.active { background: var(--ss-accent); color: #16140e; border-color: var(--ss-accent); }
+
+  .ss-form-field { margin-bottom: 14px; }
+  .ss-form-field label { display: block; font-size: 13px; color: var(--ss-text-dim); margin-bottom: 4px; }
+  .ss-form-field input[type=text], .ss-form-field input[type=number],
+  .ss-form-field select, .ss-form-field textarea {
+    width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--ss-border); background: var(--ss-surface); color: var(--ss-text);
+    font-size: 15px;
+  }
+  .ss-form-errors { color: #d98a6a; font-size: 13px; margin-top: 4px; }
+  #ss-accepts-field { transition: opacity .15s; }
+  #ss-accepts-field.ss-hidden { display: none; }
+</style>
+{% endblock %}
 {% block content %}
 <p class="ss-section-title">{% if is_edit %}Edit listing{% else %}New listing{% endif %}</p>
 <div class="ss-card" style="display:block;">
-  <form method="post" enctype="multipart/form-data" class="ss-form">
+  <form method="post" enctype="multipart/form-data" class="ss-form" id="ss-listing-form">
     {% csrf_token %}
     {% if from_garden %}<input type="hidden" name="from_garden" value="{{ from_garden }}">{% endif %}
-    {{ form.as_p }}
+
+    <div class="ss-photo-drop{% if form.instance.photo %} has-image{% endif %}" id="ss-photo-drop">
+      {% if form.instance.photo %}<img src="{{ form.instance.photo.url }}" id="ss-photo-preview">{% endif %}
+      <div class="ss-photo-hint" id="ss-photo-hint" {% if form.instance.photo %}style="display:none;"{% endif %}>
+        <span class="ss-photo-icon">📷</span>Add a photo — it's the first thing people see
+      </div>
+      {{ form.photo }}
+    </div>
+    {% if form.photo.errors %}<div class="ss-form-errors">{{ form.photo.errors|join:" " }}</div>{% endif %}
+
+    <div class="ss-toggle-row">
+      <label class="ss-toggle-opt ss-toggle-free" id="ss-opt-free">
+        {{ form.is_free }}🎁 Free — take it
+      </label>
+      <label class="ss-toggle-opt ss-toggle-barter" id="ss-opt-barter">
+        🔁 Looking to trade
+      </label>
+    </div>
+
+    <div class="ss-form-field">{{ form.listing_type.label_tag }}{{ form.listing_type }}
+      {% if form.listing_type.errors %}<div class="ss-form-errors">{{ form.listing_type.errors|join:" " }}</div>{% endif %}</div>
+    <div class="ss-form-field">{{ form.crop.label_tag }}{{ form.crop }}
+      {% if form.crop.errors %}<div class="ss-form-errors">{{ form.crop.errors|join:" " }}</div>{% endif %}</div>
+    <div class="ss-form-field" style="display:flex; gap:8px;">
+      <div style="flex:1;">{{ form.quantity.label_tag }}{{ form.quantity }}</div>
+      <div style="flex:1;">{{ form.unit_label.label_tag }}{{ form.unit_label }}</div>
+    </div>
+    <div class="ss-form-field">{{ form.notes.label_tag }}{{ form.notes }}</div>
+    <div class="ss-form-field" id="ss-accepts-field">
+      {{ form.accepts.label_tag }}{{ form.accepts }}
+      <div style="font-size:12px; color:var(--ss-text-dim); margin-top:4px;">Only matters if you're trading — leave it if this is free.</div>
+    </div>
+    <div class="ss-form-field">{{ form.area.label_tag }}{{ form.area }}</div>
+
     <button type="submit" class="ss-btn">{% if is_edit %}Save changes{% else %}Post it{% endif %}</button>
   </form>
 </div>
+
+<script>
+(function () {
+  var freeCheckbox = document.querySelector('#ss-opt-free input');
+  var freeOpt = document.getElementById('ss-opt-free');
+  var barterOpt = document.getElementById('ss-opt-barter');
+  var acceptsField = document.getElementById('ss-accepts-field');
+
+  function syncToggle() {
+    var isFree = freeCheckbox.checked;
+    freeOpt.classList.toggle('active', isFree);
+    barterOpt.classList.toggle('active', !isFree);
+    acceptsField.classList.toggle('ss-hidden', isFree);
+  }
+  freeCheckbox.addEventListener('change', syncToggle);
+  barterOpt.addEventListener('click', function () {
+    freeCheckbox.checked = false;
+    syncToggle();
+  });
+  syncToggle();
+
+  var photoInput = document.querySelector('#ss-photo-drop input[type=file]');
+  var preview = document.getElementById('ss-photo-preview');
+  var hint = document.getElementById('ss-photo-hint');
+  var drop = document.getElementById('ss-photo-drop');
+  photoInput.addEventListener('change', function () {
+    var file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (!preview) {
+      preview = document.createElement('img');
+      preview.id = 'ss-photo-preview';
+      drop.insertBefore(preview, drop.firstChild);
+    }
+    preview.src = URL.createObjectURL(file);
+    hint.style.display = 'none';
+    drop.classList.add('has-image');
+  });
+})();
+</script>
 {% endblock %}

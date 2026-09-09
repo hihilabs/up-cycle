@@ -90,11 +90,20 @@ class SwapListingForm(forms.ModelForm):
         # already fills a sensible default (7 days for extras, 30 for
         # wants) when it's blank, so asking the member to pick a datetime
         # just to post a listing would be needless friction.
-        fields = ('listing_type', 'crop', 'quantity', 'unit_label', 'notes', 'photo',
-                  'accepts', 'area')
+        # photo and is_free lead -- what it looks like and whether it costs
+        # anything are what someone decides in the first two seconds of
+        # looking at a listing, so they're first here too, matching the
+        # reordered template.
+        fields = ('photo', 'is_free', 'listing_type', 'crop', 'quantity', 'unit_label',
+                  'notes', 'accepts', 'area')
         widgets = {
             'notes': forms.Textarea(attrs={'rows': 3}),
             'accepts': forms.SelectMultiple(attrs={'size': 6}),
+            # capture=environment opens the camera directly on a phone instead
+            # of the OS's generic "choose a file" sheet -- accept=image/* also
+            # keeps a desktop file picker from offering non-image junk.
+            'photo': forms.ClearableFileInput(attrs={'accept': 'image/*', 'capture': 'environment'}),
+            'is_free': forms.CheckboxInput(),
         }
 
     def __init__(self, *args, **kwargs):
