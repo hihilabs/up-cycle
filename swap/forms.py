@@ -5,49 +5,53 @@ from .models import Crop, GardenEntry, SwapListing, SwapThread, SwapMessage
 
 
 class CropChoiceField(forms.ChoiceField):
-    """ChoiceField over the full catalog. Choices are built lazily on first
-    read so the form stays importable before tables exist — makemigrations,
-    system checks and tests all instantiate it."""
+    """ChoiceField over the full catalog.
+
+    Choices are passed to ChoiceField as a CALLABLE. Django wraps that in a
+    CallableChoiceIterator and assigns it to both the field and the widget, so
+    it is evaluated lazily at render time -- the form stays importable before
+    the tables exist (makemigrations, checks, tests).
+
+    This previously used a custom `choices` property whose setter never
+    propagated to `self.widget.choices`. Django renders a <select> from the
+    WIDGET's choices, so unless something happened to read `field.choices`
+    first the widget kept the empty list it was built with and the dropdown
+    rendered with zero <option> elements, while `accepts` -- an ordinary
+    field -- rendered all of its crops.
+    """
 
     def __init__(self, *args, **kwargs):
         self.current_pk = kwargs.pop('current_pk', None)
         self.posted_pk = kwargs.pop('posted_pk', None)
-        kwargs.setdefault('choices', [])
+        kwargs.setdefault('choices', self._build)
+        # Not required on its own: a member may instead type a crop that isn't
+        # in the catalog yet. SwapListingForm.clean() enforces that one of the
+        # two is present.
+        kwargs.setdefault('required', False)
         super().__init__(*args, **kwargs)
-        self._lazy = True
 
     def _build(self):
         common = Crop.objects.filter(is_common=True).order_by('name')
         others = Crop.objects.filter(is_common=False).order_by('name')
-        choices = [(c.pk, f'{c.emoji} {c.name}') for c in common]
+        choices = [('', 'Choose a crop…')]
+        choices += [(c.pk, f'{c.emoji} {c.name}') for c in common]
         if others.exists():
-            choices.append(('', '────────── All crops ──────────'))
+            choices.append((None, '────────── All crops ──────────'))
             choices += [(c.pk, f'{c.emoji} {c.name}') for c in others]
-        extra = {self.current_pk, self.posted_pk} - {c[0] for c in choices if c[0]}
-        for pk in extra:
+        known = {c[0] for c in choices if c[0]}
+        for pk in {self.current_pk, self.posted_pk} - known:
+            if pk is None:
+                continue
             try:
                 c = Crop.objects.get(pk=pk)
-                choices.insert(0, (c.pk, f'{c.emoji} {c.name}'))
+                choices.insert(1, (c.pk, f'{c.emoji} {c.name}'))
             except Crop.DoesNotExist:
                 pass
         return choices
 
-    @property
-    def choices(self):
-        if self._lazy:
-            self._choices = self._build()
-            self._lazy = False
-            self.widget.choices = self._choices
-        return self._choices
-
-    @choices.setter
-    def choices(self, value):
-        self._choices = value
-        self._lazy = False
-
     def clean(self, value):
         if not value:
-            raise ValidationError('Please pick a crop.')
+            return None
         try:
             return Crop.objects.get(pk=value)
         except (Crop.DoesNotExist, ValueError, TypeError):
@@ -57,9 +61,13 @@ class CropChoiceField(forms.ChoiceField):
 class GardenEntryForm(forms.ModelForm):
     class Meta:
         model = GardenEntry
-        fields = ('crop', 'variety', 'season', 'status', 'notes')
+        fields = ('crop', 'variety', 'season', 'status', 'notes', 'photo')
         widgets = {
             'notes': forms.Textarea(attrs={'rows': 2}),
+            # capture=environment opens the camera straight away on a phone,
+            # matching the listing form.
+            'photo': forms.ClearableFileInput(
+                attrs={'accept': 'image/*', 'capture': 'environment'}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -83,6 +91,13 @@ class GardenEntryForm(forms.ModelForm):
 
 class SwapListingForm(forms.ModelForm):
     crop = CropChoiceField(label='Crop')
+    # Growers plant things the seeded catalog never anticipated. Rather than
+    # dead-ending them, let them type it: the crop is added to the catalog and
+    # is then available to everyone from the "All crops" group onwards.
+    new_crop = forms.CharField(
+        label='Not on the list? Type it here',
+        required=False, max_length=100,
+        widget=forms.TextInput(attrs={'placeholder': 'e.g. Rhubarb', 'autocomplete': 'off'}))
 
     class Meta:
         model = SwapListing
@@ -95,7 +110,7 @@ class SwapListingForm(forms.ModelForm):
         # looking at a listing, so they're first here too, matching the
         # reordered template.
         fields = ('photo', 'is_free', 'listing_type', 'crop', 'quantity', 'unit_label',
-                  'notes', 'accepts', 'area')
+                  'condition', 'notes', 'accepts', 'area')
         widgets = {
             'notes': forms.Textarea(attrs={'rows': 3}),
             'accepts': forms.SelectMultiple(attrs={'size': 6}),
@@ -124,7 +139,37 @@ class SwapListingForm(forms.ModelForm):
             current_pk=self.current_crop,
             posted_pk=self.posted_crop,
         )
+        self.order_fields(['photo', 'is_free', 'listing_type', 'crop', 'new_crop',
+                           'quantity', 'unit_label', 'condition', 'notes',
+                           'accepts', 'area'])
+        # A blank first option, so "no condition given" stays the default rather
+        # than a member accidentally shipping a 5-star claim they never made.
+        self.fields['condition'].required = False
+        self.fields['condition'].choices = [('', 'Not saying / not relevant')] + list(
+            SwapListing.CONDITION_CHOICES)
         self.fields['accepts'].queryset = Crop.objects.filter(is_common=True).order_by('name')
+
+    def clean(self):
+        """A member must either pick a crop or type a new one. A typed crop is
+        matched case-insensitively against the catalog first so the list does
+        not fill up with 'Rhubarb' / 'rhubarb' duplicates; anything genuinely
+        new is created as a non-common crop, which puts it under 'All crops'
+        for everyone without crowding the common list."""
+        cleaned = super().clean()
+        typed = (cleaned.get('new_crop') or '').strip()
+
+        if typed:
+            existing = Crop.objects.filter(name__iexact=typed).first()
+            if existing:
+                cleaned['crop'] = existing
+            else:
+                cleaned['crop'] = Crop.objects.create(
+                    name=typed[:100], category='other', is_common=False)
+            self.errors.pop('crop', None)
+        elif not cleaned.get('crop'):
+            self.add_error(
+                'crop', 'Pick a crop from the list, or type one in the box below.')
+        return cleaned
 
     def save(self, commit=True):
         obj = super().save(commit=False)

@@ -118,6 +118,30 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 365
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_SAVE_EVERY_REQUEST = True
 
+# The site is served over HTTPS (see SECURE_PROXY_SSL_HEADER above), so neither
+# cookie should ever be sent over plain HTTP. This matters most for the session
+# cookie, which is valid for a year.
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# HSTS — tells browsers to refuse plain HTTP for this domain. Deliberately
+# STAGED: browsers cache this directive for the full max-age and there is no
+# way to reach back and clear it, so a certificate problem while a long
+# max-age is cached locks visitors out until it expires.
+#
+#   Step 1 (now)  : 3600  = 1 hour. Worst case, wrong for one hour.
+#   Step 2 (~a day, once nothing has broken): 2592000 = 30 days.
+#   Step 3 (later): 31536000 = 1 year, the value preload lists expect.
+#
+# INCLUDE_SUBDOMAINS stays False: it would cover every *.seedlingsociety.com,
+# and any subdomain that is ever served over plain HTTP would break. Only
+# `www` resolves today, but this is the half that is hardest to undo.
+# PRELOAD stays False — submitting to the browser preload list is effectively
+# permanent and must not happen by accident.
+SECURE_HSTS_SECONDS = 3600
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
 # Web push (new Swap messages/matches). VAPID keypair generated once and
 # committed to disk (gitignored, not to .env) since it's a fixed identity,
 # not a rotating secret; blank admin email still works, just less polite to

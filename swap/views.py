@@ -302,7 +302,7 @@ def garden(request):
 @login_required(login_url='/account/login/')
 def add_garden_entry(request):
     if request.method == 'POST':
-        form = GardenEntryForm(request.POST, member=request.user)
+        form = GardenEntryForm(request.POST, request.FILES, member=request.user)
         if form.is_valid():
             entry = form.save(commit=False)
             entry.member = request.user
@@ -321,7 +321,7 @@ def add_garden_entry(request):
 def edit_garden_entry(request, pk):
     entry = get_object_or_404(GardenEntry, pk=pk, member=request.user)
     if request.method == 'POST':
-        form = GardenEntryForm(request.POST, instance=entry, member=request.user)
+        form = GardenEntryForm(request.POST, request.FILES, instance=entry, member=request.user)
         if form.is_valid():
             form.save()
             messages.success(request, 'Updated your garden.')
