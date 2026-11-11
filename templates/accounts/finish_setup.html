@@ -15,8 +15,15 @@
   <label for="id_area">{{ form.area.label }}</label>
   {{ form.area }}
 
+  {% if gated %}
+  <label for="id_invite_code">Invite code <span class="ss-req">(required)</span></label>
+  {{ form.invite_code }}
+  <p class="ss-hint">Seedling Society is invite-only while we get started. Ask the member
+    who told you about us for their code — every member has one on their profile page.</p>
+  {% else %}
   <label for="id_invite_code">Invite code (if you have one)</label>
   {{ form.invite_code }}
+  {% endif %}
   {% if form.invite_code.errors %}<div class="ss-errors">{{ form.invite_code.errors|join:" " }}</div>{% endif %}
 
   <button type="submit" class="ss-btn">Join Seedling Society</button>

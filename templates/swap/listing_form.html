@@ -31,6 +31,7 @@
 
   .ss-form-field { margin-bottom: 14px; }
   .ss-form-field label { display: block; font-size: 13px; color: var(--ss-text-dim); margin-bottom: 4px; }
+  .ss-form-hint { font-size: 0.85rem; color: var(--ss-text-dim); margin: 5px 0 0; line-height: 1.45; }
   .ss-form-field input[type=text], .ss-form-field input[type=number],
   .ss-form-field select, .ss-form-field textarea {
     width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px;
@@ -71,10 +72,18 @@
       {% if form.listing_type.errors %}<div class="ss-form-errors">{{ form.listing_type.errors|join:" " }}</div>{% endif %}</div>
     <div class="ss-form-field">{{ form.crop.label_tag }}{{ form.crop }}
       {% if form.crop.errors %}<div class="ss-form-errors">{{ form.crop.errors|join:" " }}</div>{% endif %}</div>
+    <div class="ss-form-field">{{ form.new_crop.label_tag }}{{ form.new_crop }}
+      <p class="ss-form-hint">Growing something that isn't in the list? Type its name
+        and we'll add it — it'll be there for everyone next time.</p>
+      {% if form.new_crop.errors %}<div class="ss-form-errors">{{ form.new_crop.errors|join:" " }}</div>{% endif %}</div>
     <div class="ss-form-field" style="display:flex; gap:8px;">
       <div style="flex:1;">{{ form.quantity.label_tag }}{{ form.quantity }}</div>
       <div style="flex:1;">{{ form.unit_label.label_tag }}{{ form.unit_label }}</div>
     </div>
+    <div class="ss-form-field">{{ form.condition.label_tag }}{{ form.condition }}
+      <p class="ss-form-hint">Be honest — it's what stops someone turning up to
+        something they weren't expecting.</p>
+      {% if form.condition.errors %}<div class="ss-form-errors">{{ form.condition.errors|join:" " }}</div>{% endif %}</div>
     <div class="ss-form-field">{{ form.notes.label_tag }}{{ form.notes }}</div>
     <div class="ss-form-field" id="ss-accepts-field">
       {{ form.accepts.label_tag }}{{ form.accepts }}

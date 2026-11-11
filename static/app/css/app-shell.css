@@ -18,6 +18,17 @@
 @media (min-width: 768px)  { :root { --app-w: 640px; } }
 @media (min-width: 1100px) { :root { --app-w: 760px; } }
 
+/* The browser default body margin (8px) was never reset here, so every page
+   using this shell showed a white frame on all four edges: .ss-auth /.ss-app
+   paint 100vh of dark *inside* that margin and the white canvas showed through
+   around it — which also made the page 100vh+16px tall and scroll for nothing. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ss-bg);
+}
+
 .ss-app {
   background: var(--ss-bg);
   color: var(--ss-text);
@@ -210,7 +221,11 @@
 .ss-auth-card p.ss-sub { color: var(--ss-text-dim); font-size: 0.9rem; margin: 0 0 20px; }
 .ss-auth-card label { display: block; font-size: 0.8rem; color: var(--ss-text-dim); margin-bottom: 6px; }
 .ss-auth-card input[type="text"],
-.ss-auth-card input[type="tel"] {
+.ss-auth-card input[type="tel"],
+/* type="email" was missing: EmailField renders <input type="email">, so the
+   sign-in field fell back to an unstyled default box after the login flow
+   moved from phone to email. */
+.ss-auth-card input[type="email"] {
   width: 100%;
   box-sizing: border-box;
   background: var(--ss-bg);
@@ -269,3 +284,67 @@
 .ss-thread-msg.mine { background: var(--ss-accent); color: #14150f; margin-left: auto; }
 .ss-thread-msg.theirs { background: var(--ss-surface); border: 1px solid var(--ss-border); }
 .ss-thread-msg .meta { font-size: 0.7rem; opacity: 0.7; margin-top: 4px; }
+
+/* ===================================================================
+   READABILITY PASS — matches the storefront pass in ss-mobile.css so
+   both halves of the site read the same. This shell already uses rem
+   throughout, so raising the root size scales it coherently; the few
+   hard-coded small sizes (down to 0.68rem = ~11px) get a floor.
+   =================================================================== */
+html {
+  font-size: 17px;
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* Floor for the small-print classes. */
+.ss-card-meta,
+.ss-sub,
+.ss-tab,
+.ss-chip,
+.ss-muted,
+.ss-auth-card label,
+.ss-messages li {
+  font-size: 0.9rem;
+}
+
+/* Comfortable tap targets everywhere something is tappable. */
+.ss-btn,
+.ss-tab,
+.ss-icon-btn,
+.ss-auth-card button,
+.ss-card {
+  min-height: 48px;
+}
+
+.ss-btn,
+.ss-auth-card button {
+  font-size: 1rem;
+  padding: 14px 16px;
+}
+
+/* Inputs: 16px minimum stops mobile browsers zooming on focus. */
+.ss-auth-card input,
+.ss-form input,
+.ss-form select,
+.ss-form textarea,
+.ss-filters input {
+  font-size: 1rem !important;
+  min-height: 48px;
+}
+
+/* Sign-up invite field: the label used to always read "(if you have one)"
+   even while the community was gated and the code was mandatory. */
+.ss-req {
+  color: var(--ss-accent-2);
+  font-weight: 600;
+}
+
+.ss-hint {
+  color: var(--ss-text-dim);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: -8px 0 18px;
+}

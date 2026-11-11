@@ -313,18 +313,33 @@ def _submit_printful_order(order):
 
 # ── Static pages ──────────────────────────────────────────────────────────────
 
+def home(request):
+    """Front door. Members go straight to the Swap board — that is what the
+    site is for. Signed-out visitors get the welcome page instead: the board
+    is @login_required, so sending them there would bounce them into a login
+    form without ever explaining what they were signing in to."""
+    if request.user.is_authenticated:
+        return redirect('swap:board')
+    return render(request, 'pages/welcome.html')
+
+
+def page_help(request):
+    """One Help page, replacing the separate shipping / FAQ / about / contact
+    pages. Those were four shop-centric pages on a site whose purpose is the
+    Swap — all nine old FAQ entries were about orders and none about swapping."""
+    return render(request, 'pages/help.html')
+
+
+# The four old info URLs are kept as permanent redirects so existing links,
+# bookmarks and search results still land somewhere useful.
 def page_shipping(request):
-    return render(request, 'pages/shipping.html')
+    return redirect('page-help', permanent=True)
 
 def page_faq(request):
-    return render(request, 'pages/faq.html')
+    return redirect('page-help', permanent=True)
 
 def page_about(request):
-    return render(request, 'pages/about-us.html')
+    return redirect('page-help', permanent=True)
 
 def page_contact(request):
-    from django.contrib import messages as msg
-    if request.method == 'POST':
-        msg.success(request, "Thanks! We'll be in touch soon.")
-        return redirect('page-contact')
-    return render(request, 'pages/contact.html')
+    return redirect('page-help', permanent=True)

@@ -5,7 +5,7 @@
             <div class="row">
 
                 <!-- Brand col -->
-                <div class="col-xl-3 col-lg-3 col-md-4 col-sm-12">
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
                     <div class="footer_widget">
                         {% if site.logo_light %}
                         <img src="{{ site.logo_light.url }}" class="img-footer small mb-2" alt="{{ site.site_name }}" />
@@ -77,46 +77,23 @@
                     </div>
                 </div>
 
-                <!-- Help col -->
-                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12">
+                <!-- Info col. Merged from the old Help / Shop / Company columns:
+                     Shop was a single all-products link the main nav already has,
+                     Company was About plus a third sign-in link (the nav has one),
+                     and the rest duplicated the nav's Info dropdown one-for-one. -->
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
                     <div class="footer_widget">
-                        <h4 class="widget_title">Help</h4>
+                        <h4 class="widget_title">Info</h4>
                         <ul class="footer-menu">
-                            <li><a href="{% url 'page-contact' %}">Contact Us</a></li>
-                            <li><a href="{% url 'page-shipping' %}">Shipping &amp; Returns</a></li>
-                            <li><a href="{% url 'page-faq' %}">FAQ</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Shop col -->
-                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12">
-                    <div class="footer_widget">
-                        <h4 class="widget_title">Shop</h4>
-                        <ul class="footer-menu">
-                            <li><a href="{% url 'shop' %}">All Products</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Company col -->
-                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12">
-                    <div class="footer_widget">
-                        <h4 class="widget_title">Company</h4>
-                        <ul class="footer-menu">
-                            <li><a href="{% url 'page-about' %}">About</a></li>
-                            {% if user.is_authenticated %}
-                            <li><a href="{% url 'account-dashboard' %}">My Orders</a></li>
-                            <li><a href="{% url 'account-logout' %}">Log Out</a></li>
-                            {% else %}
-                            <li><a href="{% url 'account-login' %}">Sign In</a></li>
-                            {% endif %}
+                            <li><a href="{% url 'swap:board' %}">The Swap</a></li>
+                            <li><a href="{% url 'shop' %}">Shop</a></li>
+                            <li><a href="{% url 'page-help' %}">Help</a></li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Payment col -->
-                <div class="col-xl-3 col-lg-3 col-md-2 col-sm-12">
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
                     <div class="footer_widget">
                         <h4 class="widget_title">We Accept</h4>
                         <div class="scr_payment mb-2">

@@ -27,7 +27,7 @@
         <div class="card border-0 shadow-sm rounded">
           <div class="card-body p-4">
             <h4 class="ft-bold mb-4">{% if is_edit %}Edit garden entry{% else %}Add to your garden{% endif %}</h4>
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
               {% csrf_token %}
               {% for err in form.non_field_errors %}
               <div class="alert alert-danger">{{ err }}</div>

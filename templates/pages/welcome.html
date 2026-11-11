@@ -1,0 +1,76 @@
+{% extends "Base/base.html" %}
+{% load static %}
+{% block title %}{{ site.site_name|default:"Seedling Society" }} — share what you grow{% endblock %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<!-- Welcome. Shown at / to signed-out visitors only; signed-in members are
+     sent straight to the Swap board by shop.views.home. The board itself is
+     @login_required, so landing anonymous visitors on it would bounce them
+     into a login form with no explanation of what they'd be signing in to. -->
+<section class="middle text-center">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9 col-12">
+
+        <svg width="64" height="64" viewBox="0 0 200 200" class="mb-4" aria-hidden="true">
+          <path fill="#221c15" d="M24,168 Q100,128 176,168 L176,183 Q100,201 24,183 Z"/>
+          <path fill="none" stroke="#221c15" stroke-width="9" stroke-linecap="round" d="M100,150 C93,118 96,86 99,54"/>
+          <path fill="#4a6238" d="M99,127 C70,110 46,88 34,64 C58,68 84,84 99,105 C114,84 140,68 164,64 C152,88 128,110 99,127 Z"/>
+          <path fill="#4a6238" d="M99,96 C80,84 64,68 56,50 C72,53 90,64 99,80 C108,64 126,53 142,50 C134,68 118,84 99,96 Z"/>
+          <path fill="#8a6b2e" d="M99,54 C90,42 92,28 99,16 C106,28 108,42 99,54 Z"/>
+        </svg>
+
+        <h1 class="ft-bold mb-3" style="font-family:'Fraunces',Georgia,serif;">
+          {{ site.hero_heading|default:"Share what you grow" }}
+        </h1>
+
+        <p class="mb-5" style="font-size:1.15rem;">
+          A neighbourhood swap board for home gardeners. Got more tomatoes, eggs or
+          seedlings than you can use? Offer them here, and take what a neighbour has
+          spare in return. No money — just neighbours sharing.
+        </p>
+
+        <!-- Two equal buttons, not one button plus a small text link. Both go
+             to the same place (the code form handles new and returning members
+             alike), but a returning member reading "Join the Swap" assumes it
+             isn't for them and looks for a sign-in that appears to be missing. -->
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+          <a href="{% url 'account-login' %}" class="btn btn-dark" style="font-size:1.1rem; padding:16px 32px;">
+            Join the Swap
+          </a>
+          <a href="{% url 'account-login' %}" class="btn btn-outline-dark" style="font-size:1.1rem; padding:16px 32px;">
+            Sign in
+          </a>
+        </div>
+
+        <p class="mb-5">New or returning, it's the same one step: we email you a code.</p>
+
+        <div class="row text-start mt-5">
+          <div class="col-md-4 mb-4">
+            <h3 class="ft-bold">1. Sign in with your email</h3>
+            <p>We email you a 6-digit code. No password to remember.</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h3 class="ft-bold">2. Post what you have spare</h3>
+            <p>A photo and a few words is plenty.</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h3 class="ft-bold">3. Agree a swap</h3>
+            <p>Message your neighbour, then meet up and trade.</p>
+          </div>
+        </div>
+
+        <p class="mt-4">
+          We also print <a href="{% url 'shop' %}">a few shirts and goods</a>, if that's
+          your thing. Questions? <a href="{% url 'page-help' %}">Read the help page</a>.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}

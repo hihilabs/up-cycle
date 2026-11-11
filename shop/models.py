@@ -37,6 +37,15 @@ class SiteSettings(models.Model):
         max_length=80, blank=True,
         help_text='Leave blank for open registration. When set, new members must'
                   ' enter this code to join the Swap.')
+    invite_required = models.BooleanField(
+        default=True,
+        verbose_name='Invite required to join',
+        help_text='When on, new members must enter an invite code. Any member\'s '
+                  'personal code works, which is what makes joining traceable: '
+                  'the inviter is recorded on the new member\'s profile and their '
+                  'code can be revoked on its own. Turn this OFF for open '
+                  'registration. (The optional site-wide code below is a second, '
+                  'untraceable door — leave it blank to rely on member codes only.)')
     swap_enabled = models.BooleanField(
         default=True, help_text='Master switch for the Swap board.')
 

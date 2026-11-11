@@ -58,9 +58,16 @@
 {% endif %}
 
 {% else %}
-<div class="ss-card" style="justify-content:center; text-align:center; flex-direction:column; padding:32px 16px;">
-  <p class="ss-card-title">Nothing here yet</p>
-  <p class="ss-card-meta">Be the first to post {% if kind == 'wants' %}what you're looking for{% else %}what you've got extra of{% endif %}.</p>
+<div class="ss-card" style="justify-content:center; text-align:center; flex-direction:column; padding:32px 16px; gap:14px;">
+  <div style="font-size:2.4rem; line-height:1;" aria-hidden="true">🌱</div>
+  <p class="ss-card-title" style="margin:0;">Nothing here yet</p>
+  <p class="ss-card-meta" style="margin:0;">Be the first to post {% if kind == 'wants' %}what you're looking for{% else %}what you've got extra of{% endif %}.</p>
+  {# The only other way to post is the round "+" button, which is easy to miss
+     and says nothing about what it does -- least helpful precisely when the
+     board is empty and this is the one thing a new member should do. #}
+  <a href="{% url 'swap:new' %}" class="ss-btn" style="max-width:260px; margin:4px auto 0;">
+    {% if kind == 'wants' %}Post what you're after{% else %}Post your first listing{% endif %}
+  </a>
 </div>
 {% endif %}
 

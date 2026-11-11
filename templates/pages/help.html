@@ -1,0 +1,70 @@
+{% extends "Base/base.html" %}
+{% load static %}
+{% block title %}Help — {{ site.site_name|default:"Seedling Society" }}{% endblock %}
+
+{% block hero_content %}
+{% include 'Base/navbar2.html' %}
+
+<section class="middle">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10 col-12">
+
+        <h1 class="ft-bold mb-2" style="font-family:'Fraunces',Georgia,serif;">Help</h1>
+        <p class="mb-5">Everything in one place. If you can't find what you need,
+          <a href="mailto:{{ site.contact_email|default:'hello@seedlingsociety.com' }}">email us</a>
+          and a real person will answer.</p>
+
+        <h2 class="ft-bold mt-5 mb-3">What is Seedling Society?</h2>
+        <p>It's a neighbourhood swap board for people who grow things. If your garden
+          gives you more tomatoes, eggs or seedlings than you can use, you offer them
+          here — and take what a neighbour has spare in return.</p>
+        <p>No money changes hands on the Swap. It's neighbours sharing what they grow.</p>
+
+        <h2 class="ft-bold mt-5 mb-3">How the Swap works</h2>
+        <ol>
+          <li class="mb-2"><strong>Sign in with your email.</strong> We send you a
+            6-digit code — there's no password to remember.</li>
+          <li class="mb-2"><strong>Post what you have spare.</strong> A photo and a
+            few words is plenty.</li>
+          <li class="mb-2"><strong>Someone proposes a swap.</strong> You'll see it on
+            your listing, and you can say yes or no.</li>
+          <li class="mb-2"><strong>Agree where and when.</strong> Message back and
+            forth, then meet up and trade.</li>
+        </ol>
+        <p class="mt-3"><a href="{% url 'swap:board' %}">Go to the Swap board</a></p>
+
+        <h2 class="ft-bold mt-5 mb-3">Do I need an invite?</h2>
+        <p>Sometimes. If the community is set to invite-only, you'll be asked for an
+          invite code when you first sign in. Any member can share theirs — every member
+          gets a code from their profile page.</p>
+
+        <h2 class="ft-bold mt-5 mb-3">The shop</h2>
+        <p>Alongside the Swap we sell a few printed things. It's a small side of what we
+          do, and entirely optional.</p>
+        <ul>
+          <li class="mb-2">Everything is <strong>made to order</strong>, so nothing is
+            printed until you buy it. Production takes about <strong>2–7 days</strong>
+            before it ships.</li>
+          <li class="mb-2">Shipping is worked out at checkout based on where you are,
+            and we ship worldwide.</li>
+          <li class="mb-2">You'll get a tracking link by email once it's on its way.</li>
+          <li class="mb-2">Because each item is made for you, we can't take returns for
+            a change of mind or the wrong size — so do check the size guide first.</li>
+          <li class="mb-2"><strong>If it arrives damaged or wrong, we replace it free.</strong>
+            Email us within 30 days with your order number and a photo.</li>
+          <li class="mb-2">We take cards, and crypto (SOL, USDC, ETH, BTC). Payments are
+            handled by Helcim and NOWPayments — we never see your card details.</li>
+        </ul>
+
+        <h2 class="ft-bold mt-5 mb-3">Get in touch</h2>
+        <p>Email <a href="mailto:{{ site.contact_email|default:'hello@seedlingsociety.com' }}"><strong>{{ site.contact_email|default:'hello@seedlingsociety.com' }}</strong></a>.
+          If it's about an order, include your order number and we'll sort it out.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'Base/footer.html' %}
+{% endblock %}
