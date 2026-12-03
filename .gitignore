@@ -9,3 +9,9 @@ logs/
 *.sock
 venv/
 .DS_Store
+
+# backup copies made on the server
+*.bak
+*.bak.*
+*.bak2.*
+db.sqlite3.*

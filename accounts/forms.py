@@ -33,6 +33,17 @@ def _invite_code_setting():
         return ''
 
 
+
+def community_is_gated():
+    """True when joining requires an invite code, i.e. SiteSettings.invite_required.
+    Deliberately NOT tied to the site-wide code: gating on that would mean the only
+    way to be private is to have a shared secret, and clearing it to rely on
+    per-member codes would silently throw the doors open."""
+    try:
+        return bool(SiteSettings.load().invite_required)
+    except Exception:
+        return True   # fail closed: a config problem must not open registration
+
 def validate_invite_code(code):
     """Shared by FinishSetupForm — same rule as before: a site-wide code or
     any member's personal invite code is accepted; an un-gated community
@@ -46,11 +57,18 @@ def validate_invite_code(code):
             code__iexact=code, revoked=False,
         ).select_related('member').first()
 
-    gated = bool(site_code) or MemberInvite.objects.filter(revoked=False).exists()
+    # Gating keys off the site-wide setting ALONE. It used to also be true if
+    # any un-revoked MemberInvite existed -- but every member is given one
+    # automatically (MemberInvite.for_member), so the moment a single member
+    # existed the community became invite-only permanently and clearing the
+    # setting did nothing. Behaviour today is unchanged (the setting is set);
+    # this just makes the setting the real switch it was meant to be.
+    gated = community_is_gated()
     if not gated:
         return ''
     if not code:
-        raise ValidationError('That invite code is not valid.')
+        raise ValidationError(
+            'Seedling Society is invite-only right now — please enter your invite code.')
     if site_code and code == site_code:
         return code
     if member_invite and member_invite.used < member_invite.max_uses:

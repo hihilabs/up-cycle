@@ -61,6 +61,8 @@ class GardenEntry(models.Model):
     season     = models.CharField(max_length=10, choices=SEASON_CHOICES, default='year')
     status     = models.CharField(max_length=12, choices=STATUS_CHOICES, default='growing')
     notes      = models.TextField(blank=True, max_length=1000)
+    photo      = models.ImageField(upload_to='garden/', blank=True,
+                                   help_text='Optional — a picture of it growing')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -78,6 +80,16 @@ class GardenEntry(models.Model):
 # ── The Swap board ─────────────────────────────────────────────────────────────
 
 class SwapListing(models.Model):
+    # Words as well as stars: "3" alone is ambiguous, and a row of small
+    # glyphs is hard to read for exactly the members this is built for.
+    CONDITION_CHOICES = [
+        (5, '★★★★★  Perfect — just picked'),
+        (4, '★★★★  Very good'),
+        (3, '★★★  Good — a few marks'),
+        (2, '★★  Past its best, still fine'),
+        (1, '★  Rough — best cooked or composted'),
+    ]
+
     TYPE_EXTRA = 'extra'
     TYPE_WANT  = 'want'
     TYPE_CHOICES = [
@@ -124,6 +136,12 @@ class SwapListing(models.Model):
     notes        = models.TextField(blank=True, max_length=2000,
                                     help_text='Condition, when it was picked, pickup hints…')
     photo        = models.ImageField(upload_to='swap/', blank=True)
+    # Condition was previously free text buried in `notes` (see its help_text),
+    # which meant nobody could filter or compare on it. Optional: plenty of
+    # listings (seeds, castings) have no meaningful condition.
+    condition    = models.PositiveSmallIntegerField(
+        null=True, blank=True, choices=CONDITION_CHOICES,
+        help_text='How good is it right now? Optional.')
     accepts      = models.ManyToManyField(Crop, blank=True, related_name='accepted_by_listings',
                                           help_text='What you would happily take in trade (optional)')
     area         = models.CharField(max_length=120, blank=True,
@@ -133,6 +151,14 @@ class SwapListing(models.Model):
     expires_at   = models.DateTimeField()
     created_at   = models.DateTimeField(auto_now_add=True)
     updated_at   = models.DateTimeField(auto_now=True)
+
+    @property
+    def condition_stars(self):
+        """'★★★☆☆' for templates. Empty string when unset so templates can
+        simply test truthiness."""
+        if not self.condition:
+            return ''
+        return '★' * self.condition + '☆' * (5 - self.condition)
 
     class Meta:
         ordering = ['-created_at']

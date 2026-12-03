@@ -19,5 +19,8 @@ urlpatterns = [
     # would only ever control requests under /static/.
     path('sw.js', TemplateView.as_view(template_name='sw.js', content_type='application/javascript'),
          name='service-worker'),
-    path('', include('shop.urls')),
+    # Root is the front door, not the storefront. shop.urls used to be
+    # included here as well as at /shop/, which registered every shop URL
+    # name twice and made {% url 'shop' %} resolve to '/'.
+    path('', shop_views.home, name='home'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

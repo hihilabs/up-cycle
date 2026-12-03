@@ -13,7 +13,7 @@ from django.views.decorators.http import require_POST
 from shop.models import Order
 
 from . import mailer
-from .forms import EmailForm, CodeForm, FinishSetupForm, ProfileForm
+from .forms import EmailForm, CodeForm, FinishSetupForm, ProfileForm, community_is_gated
 from .models import LoginCode, MemberInvite, MemberProfile, PushSubscription
 
 User = get_user_model()
@@ -133,7 +133,8 @@ def finish_setup_view(request):
             return redirect('swap:board')
     else:
         form = FinishSetupForm(invite_code=request.GET.get('invite', '').strip())
-    return render(request, 'accounts/finish_setup.html', {'form': form, 'email': email})
+    return render(request, 'accounts/finish_setup.html',
+                  {'form': form, 'email': email, 'gated': community_is_gated()})
 
 
 def logout_view(request):

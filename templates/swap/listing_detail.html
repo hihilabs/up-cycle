@@ -15,6 +15,12 @@
   </span>
   {% endif %}
   {% if listing.quantity %}<p class="ss-card-meta" style="margin-top:10px;">{{ listing.quantity }} {{ listing.unit_label }}</p>{% endif %}
+  {% if listing.condition %}
+  <p class="ss-card-meta" style="margin-top:10px;">
+    <span style="color:#c2a262; letter-spacing:1px;" aria-hidden="true">{{ listing.condition_stars }}</span>
+    <span style="margin-left:6px;">{{ listing.get_condition_display|cut:"★"|cut:"☆"|striptags }}</span>
+  </p>
+  {% endif %}
   {% if listing.notes %}<p style="margin-top:10px;">{{ listing.notes|linebreaksbr }}</p>{% endif %}
   {% if not listing.is_free and listing.accepts.all %}
   <p class="ss-card-meta" style="margin-top:10px;">Open to: {% for c in listing.accepts.all %}{{ c.emoji }} {{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
